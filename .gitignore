@@ -4,8 +4,6 @@ venv/
 
 # Local folders (kept out of Git)
 docs/requirement-collect
-notebooks/
-data/
 
 # FAISS index files
 *.faiss

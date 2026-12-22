@@ -3,7 +3,7 @@
 venv/
 
 # Local folders (kept out of Git)
-docs/
+docs/requirement-collect
 notebooks/
 data/
 

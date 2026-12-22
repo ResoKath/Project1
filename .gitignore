@@ -2,7 +2,7 @@
 .venv/
 venv/
 
-# Local folders (kept out of Git)
+# Local folders
 docs/requirement-collect
 
 # FAISS index files

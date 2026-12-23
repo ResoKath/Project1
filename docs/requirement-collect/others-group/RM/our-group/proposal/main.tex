@@ -1,0 +1,552 @@
+\documentclass[20pt,a4paper]{article}
+%-----------------------------------------------%
+% ชื่อหัวข้อ (ภาษาไทย)
+\newcommand{\titleTH}{การเพิ่มความต้านทานต่อการดัดแปลงเสียงหลายชนิดที่ไม่เคยพบร่วมกันโดยใช้โครงสร้างดนตรี}
+% ชื่อหัวข้อ (ภาษาอังกฤษ)
+\newcommand{\titleEN}{Robust Audio Fingerprinting for Unseen Transformation Combinations Using Musical Structure}
+
+% รหัสนักศึกษาคนที่ 1
+\newcommand{\firstStudentId}{673380329-8} 
+% คำนำหน้า (ภาษาไทย) นักศึกษาคนที่ 1
+\newcommand{\firstStudentPrefixTH}{นาย} 
+% ชื่อ-สกุล (ภาษาไทย) นักศึกษาคนที่ 1
+\newcommand{\firstStudentNameTH}{พัชรพล โพธิศาล}
+% คำนำหน้า (ภาษาอังกฤษ) นักศึกษาคนที่ 1
+\newcommand{\firstStudentPrefixEN}{Mr.} 
+% ชื่อ-สกุล (ภาษาอังกฤษ) นักศึกษาคนที่ 1
+\newcommand{\firstStudentNameEN}{Patcarapon Photisan} 
+
+% รหัสนักศึกษาคนที่ 2
+\newcommand{\secondStudentId}{673380079-5} 
+% คำนำหน้า (ภาษาไทย) นักศึกษาคนที่ 2
+\newcommand{\secondStudentPrefixTH}{นาย} 
+% ชื่อ-สกุล (ภาษาไทย) นักศึกษาคนที่ 2
+\newcommand{\secondStudentNameTH}{ปัณณวัชร์ เชเดช}
+% คำนำหน้า (ภาษาอังกฤษ) นักศึกษาคนที่ 2
+\newcommand{\secondStudentPrefixEN}{Mr.} 
+% ชื่อ-สกุล (ภาษาอังกฤษ) นักศึกษาคนที่ 2
+\newcommand{\secondStudentNameEN}{Pannawat Chadach}
+
+\newcommand{\major}{ปัญญาประดิษฐ์}
+\newcommand{\advisor}{ผศ. ดร.ไพรสันต์ ผดุงเวียง}
+
+\input{_setting}
+
+\begin{document}
+
+\begin{center}
+\Large
+\textbf{เค้าโครงโครงงานปัญญาประดิษฐ์และรายงานความก้าวหน้า}
+\\
+\large
+วิทยาลัยการคอมพิวเตอร์ มหาวิทยาลัยขอนแก่น
+\end{center} 
+
+\noindent
+\begin{tabular}{@{}p{0.5\textwidth}@{}@{}p{0.5\textwidth}@{}}
+\\
+\textbf{ชื่อ (ภาษาไทย)} \firstStudentPrefixTH \firstStudentNameTH
+& \textbf{รหัสนักศึกษา} \firstStudentId
+\\ \textbf{ชื่อ (ภาษาอังกฤษ)} \firstStudentPrefixEN \firstStudentNameEN & 
+\\
+ & 
+\\
+\textbf{ชื่อ (ภาษาไทย)} \secondStudentPrefixTH \secondStudentNameTH
+& \textbf{รหัสนักศึกษา} \secondStudentId
+\\ \textbf{ชื่อ (ภาษาอังกฤษ)} \secondStudentPrefixEN \secondStudentNameEN &
+\\
+\end{tabular}
+
+\vspace{1em}
+\noindent \textbf{นักศึกษาระดับปริญญาตรี} หลักสูตรวิทยาศาสตรบัณฑิต สาขาวิชา\major
+
+\vspace{1em}
+\noindent \textbf{อาจารย์ที่ปรึกษาโครงงาน} \advisor
+
+\noindent\rule{\textwidth}{0.1pt}
+
+%-----------------------------------------------%
+% 1. Research Title
+%-----------------------------------------------%
+\section{ชื่อหัวข้อโครงงาน (Research Title)}
+
+\begin{quote}
+\textbf{ชื่อหัวข้อ (ภาษาไทย):} \titleTH
+\end{quote}
+
+\begin{quote}
+\textbf{ชื่อหัวข้อ (ภาษาอังกฤษ):} \titleEN
+\end{quote}
+
+%-----------------------------------------------%
+% 2. Introduction and Motivation
+%-----------------------------------------------%
+\section{หลักการและเหตุผล (Introduction and Motivation)}
+
+\subsection{ความเป็นมาและความสำคัญของปัญหา (Background and Motivation)}
+
+ระบบการระบุตัวตนของเสียงดนตรี (Audio Fingerprinting: AFP) ถือเป็นเทคโนโลยีแกนกลางในระบบค้นหาเพลง การจัดการคลังสื่อดิจิทัล และระบบตรวจจับการละเมิดลิขสิทธิ์อัตโนมัติ (Automated Copyright Identification) บนแพลตฟอร์มเผยแพร่วิดีโอและโซเชียลมีเดียระดับโลก เช่น YouTube Content ID และ TikTok Sound Matching \cite{wang2003industrial} หลักการพื้นฐานของระบบคือการสกัดเวกเตอร์ลักษณะเฉพาะขนาดย่อจากคลิปเสียง แล้วนำไปค้นคืนในฐานข้อมูลเพลงอ้างอิงขนาดใหญ่ได้อย่างรวดเร็ว
+
+อย่างไรก็ตาม ในปัจจุบันรูปแบบการบริโภคสื่อดิจิทัลโดยเฉพาะวิดีโอสั้น (Short-form Video) ได้ก่อให้เกิดปัญหาการดัดแปลงสัญญาณเสียงที่ซับซ้อนอย่างยิ่ง ผู้ใช้นิยมปรับแต่งเสียงเพื่อสร้างความแปลกใหม่ทางสไตล์ เช่น เพลงสปีดอัพ (Nightcore) หรือดัดแปลงเพื่อหลบเลี่ยงการตรวจจับลิขสิทธิ์ (Content ID Evasion) ซึ่งไม่ได้เกิดขึ้นจากการรบกวนเดี่ยว ๆ เหมือนในอดีต (เช่น เสียงรบกวนภายนอก หรือเสียงก้องในห้อง) แต่เป็นการร้อยเรียงกระบวนการดัดแปลงข้ามหมวดหมู่ต่อเนื่องกันเป็นลูกโซ่ (Cross-category Compound Transformation Chains) เช่น \textbf{การเปลี่ยนคีย์เสียง (Pitch Shift) ร่วมกับการปรับแต่งความถี่ (Parametric Equalization) และการบีบอัดไฟล์แบบสูญเสียข้อมูล (Codec Compression: MP3/AAC)}
+
+\subsection{ปัญหาวิจัยและข้อจำกัดทางเทคนิค (Research Problems and Technical Challenges)}
+
+เมื่อเผชิญกับการดัดแปลงแบบผสมข้ามหมวดหมู่ ระบบ Audio Fingerprinting ในปัจจุบันส่วนใหญ่เกิดความล้มเหลวอย่างรุนแรง โดยมีสาเหตุเชิงเทคนิคหลัก 3 ประการ:
+
+\begin{enumerate}
+    \item \textbf{ความเปราะบางของระบบดั้งเดิม (Classical DSP Fragility):} ระบบแบบ Spectral Peak Matching เช่น Dejavu \cite{dejavu2013} อาศัยตำแหน่งพีกความถี่สัมบูรณ์ เมื่อเกิด Pitch Shift หรือ Time Stretch จุดพีกจะเลื่อนหลุดออกจากกรอบเวลา-ความถี่ ทำให้จับคู่ไม่ติดทันที
+    \item \textbf{ภาพลวงตาของโมเดลการเรียนรู้เชิงลึก (Seen-Augmentation Overfitting):} โมเดล Deep Metric Learning ยุคใหม่ เช่น NMFP \cite{araz2025enhancing} หรือ PeakNetFP \cite{cortes2025peaknetfp} แม้จะทนทานต่อสิ่งรบกวนที่เคยเห็นในชุดฝึก (Seen Single Augmentations) แต่ขาดความสามารถในการสรุปความรู้เชิงประกอบ (Compositional Generalization) ส่งผลให้อัตราการค้นคืน (Recall@1) ตกฮวบ และมีความผันผวนของประสิทธิภาพสูงมาก
+    \item \textbf{ข้อจำกัดด้านทรัพยากรการประมวลผล (Resource Constraints):} การฝึกฝนโมเดลขนาดใหญ่แบบ Full End-to-End หรือ Music Foundation Models \cite{singh2025robust} ต้องใช้ทรัพยากรคำนวณมหาศาล และเสี่ยงต่อการสูญเสียความจำเดิม (Catastrophic Forgetting)
+\end{enumerate}
+
+งานวิจัยนี้จึงเสนอแนวทาง \textbf{Music-Structure-Aware Reliability-Gated Adapter} ซึ่งผสานโครงสร้างทางดนตรี (Harmonic Chroma และ Rhythmic Onset) เข้ากับ Frozen Neural Acoustic Backbone ผ่านโครงข่ายถ่วงน้ำหนักไดนามิกขนาดเล็ก เพื่อให้ระบบมีความทนทานสูง มีความผันผวนต่ำ (Low Standard Deviation) และทำงานได้จริงบนเครื่องคอมพิวเตอร์ส่วนบุคคล (Local PC)
+
+%-----------------------------------------------%
+% 3. Literature Review
+%-----------------------------------------------%
+\section{ทฤษฎีและผลงานวิจัยที่เกี่ยวข้อง (Literature Review)}
+
+\subsection{ทฤษฎีที่เกี่ยวข้อง (Theoretical Background)}
+
+\begin{enumerate}
+    \item \textbf{การแปลงความถี่เชิงดนตรี (Constant-Q Transform: CQT):} แตกต่างจาก STFT ทั่วไป โดย CQT มีความละเอียดของความถี่เป็นแบบลอการิทึมที่มีอัตราส่วน $Q = f / \Delta f$ คงที่ ซึ่งสอดคล้องกับมาตราส่วนดนตรี 12 ระดับเสียง (12-Tone Equal Temperament: 12-TET) ทำให้สามารถสกัดคุณลักษณะ Harmonic Chroma (12-D) ที่ทนทานต่อการตัดทอนย่านความถี่สูง
+    \item \textbf{การวิเคราะห์โครงสร้างจังหวะ (Onset Strength Envelope):} การวัดการเปลี่ยนแปลงพลังงานสเปกตรัมในแกนเวลาเพื่อระบุจุดเริ่มต้นของตัวโน้ตและจังหวะเคาะ ซึ่งมีคุณสมบัติ Invariant ต่อการดัดแปลงในแกนความถี่
+    \item \textbf{การวัดคุณภาพสัญญาณแบบไม่ต้องมีต้นฉบับอ้างอิง (Blind Signal Reliability Estimation):} การประเมินระดับความเสียหายของสัญญาณจากคลิป Query โดยตรงผ่านการประมาณค่าพื้นเสียงรบกวนตามลำดับสถิติ (Order-Statistic Noise-Floor SNR) ร่วมกับค่าเอนโทรปีความแบนราบของสเปกตรัมความถี่ (Normalized Spectral Peak Entropy: $\tilde{H}_{\text{spec}}$) เพื่อใช้เป็นเวกเตอร์ควบคุมน้ำหนัก (Conditioning Vector $\mathbf{r}_{\text{rel}} \in \mathbb{R}^2$)
+    \item \textbf{การเรียนรู้ระยะเมตริก (Metric Learning):} การจัดระเบียบพื้นที่เวกเตอร์ลายนิ้วมือด้วย Triplet Margin Loss บนระยะ Cosine Distance และการสืบค้นความเร็วสูงผ่าน FAISS \cite{johnson2019faiss}
+\end{enumerate}
+
+\subsection{การวิเคราะห์ผลงานวิจัยหลักรายบทความและการสังเคราะห์ (Core Papers Analysis \& Synthesis)}
+
+จากการทบทวนวรรณกรรมทั้งหมด 20 รายการ ผู้วิจัยได้คัดเลือกงานวิจัยแกนหลัก 6 เรื่อง (\textbf{P1--P6}) เพื่อวิเคราะห์กระบวนการทำงานใน 4 มิติ ได้แก่ \textbf{ปัญหาเดิม}, \textbf{วิธีการที่ทำ}, \textbf{ผลลัพธ์ที่ได้}, และ \textbf{สิ่งที่ยังขาด} ดังนี้:
+
+\begin{itemize}
+    \item \textbf{[P1] Dejavu (Drevo, 2013) \cite{dejavu2013} --- ตัวแทนกลุ่ม Classical Spectral Peak Hashing:}
+    \begin{itemize}
+        \item \textit{ปัญหาเดิม:} การเปรียบเทียบคลื่นเสียงดิบโดยตรงทำได้ช้าและใช้หน่วยความจำสูงเมื่อค้นหาในฐานข้อมูลขนาดใหญ่
+        \item \textit{ทำอะไร:} แปลงเสียงเป็นสเปกโตรแกรม (STFT) ค้นหาจุดพีคพลังงานสูงสุด (Local Maxima) แล้วจับคู่จุดพีคสองจุดเป็นรหัสแฮช $(f_1, f_2, \Delta t)$ เก็บลงตารางดัชนี
+        \item \textit{ผลที่ได้:} ค้นหาเพลงต้นฉบับและเพลงที่มีเสียงรบกวนเบาบางได้แม่นยำเกือบ $100\%$ ด้วยเวลาเพียงไม่กี่มิลลิวินาที
+        \item \textit{ยังขาด:} พึ่งพาตำแหน่งความถี่สัมบูรณ์ เมื่อเจอการเปลี่ยนคีย์ (Pitch Shift) หรือดัดแปลงผสม จุดพีคจะเลื่อนและแฮชเปลี่ยนทันที (\textbf{ที่มาของ CG1})
+    \end{itemize}
+
+    \item \textbf{[P2] Chromaprint / AcoustID (Lalinský, 2011) \cite{lalinsky2011chromaprint} --- ตัวแทนกลุ่ม Chroma Filter Hashing:}
+    \begin{itemize}
+        \item \textit{ปัญหาเดิม:} ระบบจับจุดพีคความถี่เปราะบางต่อการบีบอัดไฟล์เสียง (MP3/AAC) และการปรับแต่งโทนเสียง (Equalizer)
+        \item \textit{ทำอะไร:} ยุบความถี่ทั้งหมดลงเป็นพลังงานตัวโน้ตดนตรี 12 เสียง (12-Pitch Chroma) แล้วใช้ตัวกรองความเปลี่ยนแปลงตามเวลาแปลงเป็นรหัสแฮช 32 บิต
+        \item \textit{ผลที่ได้:} ทนทานต่อการบีบอัดไฟล์และการปรับ EQ ได้ดีเยี่ยม และเป็นมาตรฐานเปิดที่ใช้งานจริงทั่วโลก
+        \item \textit{ยังขาด:} เป็นรหัสแฮชแบบกฎตายตัว (Handcrafted Bit-Hash) ไม่มีการเรียนรู้ระยะห่างเชิงลึก ทำให้แยกแยะเพลงได้ไม่ละเอียดเมื่อเจอการดัดแปลงหลายชนิดซ้อนกัน (\textbf{ที่มาของ CG1, CG2})
+    \end{itemize}
+
+    \item \textbf{[P3] PeakNetFP (Cortés et al., 2025) \cite{cortes2025peaknetfp} --- ตัวแทนกลุ่ม Neural Sparse Peak Matching:}
+    \begin{itemize}
+        \item \textit{ปัญหาเดิม:} ระบบแฮชจุดพีคแบบเดิมพังทันทีเมื่อเพลงถูกยืดหรือหดความเร็ว (Extreme Time-Stretch)
+        \item \textit{ทำอะไร:} มองจุดพีคความถี่เป็นกลุ่มจุด 3 มิติ (Point Cloud) แล้วใช้โครงข่ายประสาทเทียม PointNet++ เรียนรู้รูปทรงเรขาคณิตของกลุ่มจุดพีคแทนการจำค่าตัวเลขตรงๆ
+        \item \textit{ผลที่ได้:} ทนทานต่อการเปลี่ยนความเร็วเพลงระดับรุนแรง ($0.5\times$ ถึง $2.0\times$) ได้ดีกว่าระบบดั้งเดิมอย่างก้าวกระโดด
+        \item \textit{ยังขาด:} แก้ได้เฉพาะแกนเวลา แต่เมื่อถูกเปลี่ยนคีย์เสียง (Pitch Shift) ร่วมกับ EQ และการบีบอัด โครงสร้างจุดพีคในแกนความถี่จะบิดเบี้ยวและค้นหาไม่เจอ (\textbf{ที่มาของ CG1})
+    \end{itemize}
+
+    \item \textbf{[P4] NMFP Triplet CNN (Araz et al., 2025) \cite{araz2025enhancing} --- ตัวแทนกลุ่ม Deep Metric Learning:}
+    \begin{itemize}
+        \item \textit{ปัญหาเดิม:} โมเดลเชิงลึกทั่วไปยังขาดความแม่นยำเมื่อเจอเสียงสะท้อนในห้องจริงและเสียงรบกวนแทรกซ้อน
+        \item \textit{ทำอะไร:} ฝึกฝนโครงข่าย CNN ด้วย Triplet Margin Loss ร่วมกับการจำลองสภาพเสียงรบกวนหลากหลายรูปแบบ เพื่อบีบอัดสเปกโตรแกรมเป็นเวกเตอร์ 128 มิติ
+        \item \textit{ผลที่ได้:} เป็น Neural Baseline ที่แข็งแกร่งมากบนชุดข้อมูล FMA-medium สำหรับการรบกวนเดี่ยวที่เคยฝึกฝนในชุดข้อมูล (Seen Augmentations)
+        \item \textit{ยังขาด:} พึ่งพาแต่ภาพสเปกโตรแกรมเพียงมิติเดียว ไม่มีคุณลักษณะโครงสร้างดนตรี (คอร์ด/จังหวะ) คอยช่วยพยุง ทำให้ความแม่นยำตกฮวบเมื่อเจอการดัดแปลงผสมที่ไม่เคยพบมาก่อน (\textbf{ที่มาของ CG1, CG2})
+    \end{itemize}
+
+    \item \textbf{[P5] HashWave (Pandey et al., 2025) \cite{pandey2025hashwave} --- ตัวแทนกลุ่ม Multi-Feature Hybrid DSP:}
+    \begin{itemize}
+        \item \textit{ปัญหาเดิม:} การใช้ฟีเจอร์เสียงเพียงชนิดเดียวไม่เพียงพอต่อการรับมือกับการดัดแปลงเสียงหลากหลายรูปแบบ
+        \item \textit{ทำอะไร:} นำคุณลักษณะหลายด้านทั้งโครงสร้างคอร์ด (CQT Chroma), เนื้อเสียง (MFCC), และสเปกตรัมมารวมกัน แล้วจับคู่ด้วย Dynamic Time Warping (DTW) ร่วมกับระบบ Blockchain
+        \item \textit{ผลที่ได้:} พิสูจน์ให้เห็นว่าการนำโครงสร้างดนตรีมารวมกับเนื้อเสียงช่วยกอบกู้ความแม่นยำเมื่อฟีเจอร์ใดฟีเจอร์หนึ่งเสียหายได้จริง
+        \item \textit{ยังขาด:} (1) ใช้เพียงฟีเจอร์ DSP ดั้งเดิมโดยไม่มี Deep Metric Learning (\textbf{CG1}), (2) รวมฟีเจอร์ด้วยน้ำหนักคงที่ตายตัว ทำให้ฟีเจอร์ที่พังดึงผลรวมเสียและค่าความแม่นยำแกว่งตัวสูง (\textbf{CG2}), และ (3) ใช้ DTW + Blockchain ที่คำนวณช้ามาก (\textbf{CG3})
+    \end{itemize}
+
+    \item \textbf{[P6] AudioMarkBench (Liu et al., 2024) \cite{liu2024audiomarkbench} --- ตัวแทนกลุ่ม Robustness Threat Benchmark:}
+    \begin{itemize}
+        \item \textit{ปัญหาเดิม:} งานวิจัยส่วนใหญ่ทดสอบความทนทานด้วยสิ่งรบกวนง่ายๆ เพียงไม่กี่แบบ ซึ่งไม่สะท้อนการโจมตีจริงบนโลกออนไลน์
+        \item \textit{ทำอะไร:} สร้างมาตรฐานการทดสอบความทนทานต่อการดัดแปลงเสียง 15 รูปแบบ ทั้งการดัดแปลงเดี่ยวและการโจมตีแบบผสม
+        \item \textit{ผลที่ได้:} เปิดเผยให้เห็นว่าโมเดลที่ดูแม่นยำสูงในห้องทดลอง มักล้มเหลวอย่างหนักเมื่อเจอกับการดัดแปลงหลายชนิดผสมกัน
+        \item \textit{ยังขาด:} ออกแบบมาสำหรับงานลายน้ำดิจิทัล (Audio Watermarking) ยังไม่ถูกนำมาสร้างเป็นโปรโตคอลทดสอบ Unseen Compound Chains สำหรับระบบ Audio Fingerprinting (\textbf{ที่มาของ CG1})
+    \end{itemize}
+\end{itemize}
+
+นอกจากงานวิจัยหลักทั้ง 6 เรื่องแล้ว ผู้วิจัยยังได้ศึกษาวรรณกรรมเสริมปี 2024--2026 อีก 8 เรื่อง ได้แก่ DWT \cite{dixit2026dwt}, Contrastive Transfer \cite{contrastive2025transfer}, Variable-Length AFP \cite{variable2026afp}, Music Foundation Models \cite{singh2025robust}, GraFPrint GNN \cite{grafprint2024gnn}, HRR \cite{hrr2024audio}, Direct Forward Pass \cite{haseeb2026turning} และ AI Music Arms Race \cite{crosvila2025armsrace} เพื่อยืนยันแนวโน้มของปัญหาอย่างรอบด้าน ดังสรุปในตารางที่ \ref{tab:synthesis_matrix}
+
+\begin{table}[H]
+\centering
+\caption{ตารางสังเคราะห์และเปรียบเทียบงานวิจัยหลักทั้ง 6 เรื่องกับวิธีที่นำเสนอ (Literature Synthesis Matrix)}
+\label{tab:synthesis_matrix}
+\begin{adjustbox}{width=\textwidth}
+\small
+\begin{tabular}{|p{3.2cm}|p{3.0cm}|p{2.3cm}|p{2.6cm}|p{3.5cm}|p{3.5cm}|}
+\hline
+\textbf{งานวิจัย (Citation)} & \textbf{สถาปัตยกรรมหลัก} & \textbf{ชุดข้อมูล} & \textbf{ตัวชี้วัดหลัก} & \textbf{จุดเด่น (Strengths)} & \textbf{ข้อจำกัด / ที่มาของ GAP} \\
+\hline
+\textbf{[P1]} Dejavu \cite{dejavu2013} & Spectral Peak Hashes & ทั่วไป & Precision, Latency & ทำงานเร็วมาก กิน RAM ต่ำ แปลผลได้ตรงไปตรงมา & พังทันทีเมื่อเจอ Pitch Shift และดัดแปลงผสม (\textbf{CG1, CG2}) \\
+\hline
+\textbf{[P2]} Chromaprint \cite{lalinsky2011chromaprint} & Chroma Filter Hash & AcoustID & Hit Rate, Latency & ทนต่อ Codec Compression และ Equalizer ได้ดี & เป็นบิตแฮชหยาบ แพ้เสียงรบกวนแรงๆ (\textbf{CG1, CG2}) \\
+\hline
+\textbf{[P3]} PeakNetFP \cite{cortes2025peaknetfp} & PointNet++ บน Sparse Peaks & FMA & Recall@1, Latency & ทนทานต่อ Time Stretch มหาศาล ($0.5\times - 2.0\times$) & ทนเฉพาะแกนเวลา แต่แพ้ Pitch Shift และการดัดแปลงผสม (\textbf{CG1}) \\
+\hline
+\textbf{[P4]} NMFP Triplet \cite{araz2025enhancing} & Triplet CNN (128-D) & FMA-medium & HR@1, FPR & เป็น Neural Baseline ที่แกร่ง ทนทานต่อเสียงห้องจริง & พึ่งพาแค่ Spectrogram แพ้ Unseen Chains ที่ไม่เคยเทรน (\textbf{CG1, CG2}) \\
+\hline
+\textbf{[P5]} HashWave \cite{pandey2025hashwave} & Hybrid (Chroma+CQT+MFCC) & ดนตรีอินเดีย & Accuracy, F1 & รวมฟีเจอร์ดนตรีหลายมิติช่วยต้านทานการดัดแปลงเดี่ยว & เป็นแค่ DSP ดั้งเดิมไม่มี Neural (\textbf{CG1}) ใช้น้ำหนักคงที่ (\textbf{CG2}) และพ่วง Blockchain (\textbf{CG3}) \\
+\hline
+\textbf{[P6]} AudioMarkBench \cite{liu2024audiomarkbench} & Threat Model Benchmark & หลากหลาย & BER, Robustness & มีโปรโตคอลการทดสอบการโจมตี 15 ชนิดทั้งเดี่ยวและผสม & ออกแบบมาสำหรับ Watermarking ยังไม่ประยุกต์กับ Fingerprint (\textbf{CG1}) \\
+\hline
+\textbf{Proposed Method} & \textbf{Reliability-Gated Adapter} & \textbf{FMA-medium} & \textbf{Recall@1, SD, Latency} & \textbf{ผสาน Frozen Neural + โครงสร้างดนตรี + Dynamic Gating} & \textbf{แก้ปัญหา CG1, CG2 และ CG3 บนเครื่อง Local PC} \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\textit{หมายเหตุ:} ตัวเลขประสิทธิภาพที่รายงานในตารางที่ \ref{tab:synthesis_matrix} เป็นตัวเลขอ้างอิงจากบทความต้นฉบับซึ่งใช้ชุดข้อมูลและการแบ่งข้อมูลต่างกัน ดังนั้นเพื่อความเป็นธรรมทางวิทยาศาสตร์ งานวิจัยนี้จึงนำตัวแทนสถาปัตยกรรมหลักมารันเปรียบเทียบใหม่ภายใต้ชุดข้อมูลและการแบ่งข้อมูลเดียวกัน (Fair Fixed-Split Protocol)
+
+%-----------------------------------------------%
+% 4. Research Gap and Questions
+%-----------------------------------------------%
+\section{ช่องว่างและคำถามวิจัย (Research Gap and Research Questions)}
+
+\subsection{ช่องว่างของงานวิจัยร่วมและการเชื่อมโยงแนวทางแก้ไข (Common Research Gaps: CG1--CG3)}
+
+จากการสังเคราะห์งานวิจัยข้างต้น พบช่องว่างของงานวิจัยร่วม (Common GAPs) 3 ประการที่ต่อเนื่องกัน:
+\begin{description}
+    \item[\textbf{CG1 (การแยกขาดกันระหว่าง Deep Metric Learning กับโครงสร้างดนตรีเมื่อเจอ Unseen Compound Chains):}] โมเดลเชิงลึกยุคใหม่ เช่น NMFP \cite{araz2025enhancing} และ PeakNetFP \cite{cortes2025peaknetfp} ใช้ Deep Metric Learning ที่แยกแยะเพลงได้ดีแต่พึ่งพาเฉพาะภาพสเปกโตรแกรมหรือจุดพีคเพียงมิติเดียว ในขณะที่งานที่ใช้โครงสร้างดนตรี เช่น Chromaprint \cite{lalinsky2011chromaprint} และ HashWave \cite{pandey2025hashwave} กลับใช้เพียงฟีเจอร์ DSP ดั้งเดิมโดยไม่มีการเรียนรู้ปริภูมิเวกเตอร์เชิงลึก (No Neural Embedding) ทำให้เมื่อเผชิญกับการดัดแปลงเสียงหลายชนิดผสมกันที่ไม่เคยพบมาก่อน (Unseen Compound Chains) ทั้งสองฝั่งจึงสูญเสียความแม่นยำอย่างรุนแรง
+    \item[\textbf{CG2 (กับดักการรวมฟีเจอร์ด้วยน้ำหนักคงที่และความผันผวนของผลลัพธ์สูง):}] ในการนำคุณลักษณะหลายด้านมารวมกัน งานที่ผ่านมาอย่าง HashWave \cite{pandey2025hashwave} ใช้น้ำหนักคงที่ตายตัว (Fixed Weights) โดยไม่ปรับตามสภาพความเสียหายของเสียงจริง เมื่อฟีเจอร์ใดฟีเจอร์หนึ่งถูกทำลายจากการดัดแปลงอย่างหนัก ข้อมูลที่เสียหายจะดึงผลลัพธ์รวมให้แย่ลงตามไปด้วย ส่งผลให้ความแม่นยำแกว่งตัวสูง (High Standard Deviation: High SD) ข้ามรูปแบบการดัดแปลงที่ต่างกัน
+    \item[\textbf{CG3 (ข้อจำกัดด้านขนาดโมเดลและเวลาประมวลผลในการใช้งานจริง):}] โมเดลที่พยายามเพิ่มความทนทานด้วยการขยายขนาด เช่น Music Foundation Models \cite{singh2025robust}, GNN \cite{grafprint2024gnn} หรือการใช้ DTW ร่วมกับระบบ Blockchain ใน HashWave \cite{pandey2025hashwave} มีภาระการคำนวณสูงและค้นหาเพลงได้ช้า (High Latency) จึงไม่เหมาะต่อการนำไปใช้งานจริงบนคอมพิวเตอร์ทั่วไป (Local PC)
+\end{description}
+
+ตารางที่ \ref{tab:gap_solution_map} สรุปการเชื่อมโยงระหว่างช่องว่างวิจัย (\textbf{CG1--CG3}) แหล่งที่มาของปัญหา และแนวทางการแก้ไขของงานวิจัยนี้โดยต่อยอดจากจุดเด่นของงานวิจัยก่อนหน้า
+
+\begin{table}[H]
+\centering
+\caption{การเชื่อมโยงช่องว่างวิจัยร่วม (CG1--CG3) สู่แนวทางการแก้ไขและงานวิจัยที่ยืมแนวคิดมาต่อยอด}
+\label{tab:gap_solution_map}
+\begin{adjustbox}{width=\textwidth}
+\small
+\begin{tabular}{|p{3.8cm}|p{3.8cm}|p{5.2cm}|p{4.2cm}|}
+\hline
+\textbf{ช่องว่างวิจัยร่วม (Common Gap)} & \textbf{พบในงานวิจัยใด} & \textbf{งานวิจัยของเราแก้อย่างไร (Proposed Solution)} & \textbf{ต่อยอด / ยืมแนวคิดจาก} \\
+\hline
+\textbf{CG1:} โมเดล Neural พึ่งพาแต่ Spectrogram ส่วนงานที่ใช้ดนตรีเป็นแค่ DSP ดั้งเดิม จึงแพ้ Unseen Compound Chains & Dejavu [P1], Chromaprint [P2], PeakNetFP [P3], NMFP [P4], HashWave [P5] & ผสาน \textbf{Frozen Neural Embedding (128-D)} เข้ากับ \textbf{โครงสร้างดนตรี (12-D CQT Chroma + 16-D Onset)} แล้วฝึกด้วย Triplet Loss พร้อมทดสอบ Unseen Chains 3 ชุด & ยืม Triplet CNN จาก \textbf{NMFP [P4]} + ยืมฟีเจอร์ดนตรีจาก \textbf{Chromaprint [P2] / HashWave [P5]} + ยืมโปรโตคอลโจมตีจาก \textbf{AudioMarkBench [P6]} \\
+\hline
+\textbf{CG2:} การรวมฟีเจอร์ด้วยน้ำหนักคงที่ ทำให้ฟีเจอร์ที่เสียหายดึงผลรวมพัง และค่าความแม่นยำแกว่งสูง (High SD) & Chromaprint [P2], NMFP [P4], HashWave [P5] & สร้าง \textbf{Reliability-Gated Adapter} ที่ประเมินค่าความเสียหายของเสียง (SNR \& Spectral Entropy) แล้วปรับน้ำหนัก $\mathbf{w}=[w_a,w_h,w_r]$ อัตโนมัติรายคลิป เพื่อคุมให้ \textbf{Low SD} & ต่อยอดการรวมหลายฟีเจอร์ของ \textbf{HashWave [P5]} โดยเปลี่ยนจาก Fixed Weight เป็น \textbf{Dynamic Reliability Gate} \\
+\hline
+\textbf{CG3:} โมเดลขนาดใหญ่หรือระบบ DTW+Blockchain คำนวณช้าและใช้ทรัพยากรสูงเกินเครื่อง Local PC & PeakNetFP [P3], HashWave [P5], MFM \cite{singh2025robust} & แช่แข็งโมเดลหลัก (\textbf{Frozen Backbone}) เทรนเฉพาะ \textbf{Adapter ขนาดเล็ก ($<100\text{k}$ params)} และค้นหาความเร็วสูงด้วยดัชนี \textbf{FAISS} ($<50$ ms) & ยืมโครงสร้างเวกเตอร์กะทัดรัดจาก \textbf{NMFP [P4]} ร่วมกับดัชนีค้นคืนความเร็วสูง \textbf{FAISS \cite{johnson2019faiss}} \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{คำถามวิจัย (Research Questions: RQ1--RQ3)}
+
+คำถามวิจัยทั้ง 3 ข้อถูกออกแบบให้สอดคล้องและตอบสนองต่อช่องว่างวิจัย \textbf{CG1--CG3} แบบหนึ่งต่อหนึ่ง:
+\begin{description}
+    \item[\textbf{RQ1 (แก้ปัญหา CG1):}] การผสานเวกเตอร์จากโมเดลเชิงลึก (Frozen Neural Fingerprint) เข้ากับคุณลักษณะโครงสร้างดนตรี (คอร์ด CQT Chroma และจังหวะ Onset) ผ่านการเรียนรู้ระยะห่างเวกเตอร์ (Triplet Metric Learning) จะช่วยเพิ่มความแม่นยำในการค้นหาเพลง (Recall@1) เมื่อเจอกับการดัดแปลงเสียงหลายชนิดผสมกันที่ไม่เคยพบมาก่อน (Unseen Compound Chains) ได้ดีกว่าการใช้ฟีเจอร์เดี่ยวหรือวิธี DSP ดั้งเดิมอย่างไร?
+    \item[\textbf{RQ2 (แก้ปัญหา CG2):}] กลไกถ่วงน้ำหนักอัตโนมัติตามสภาพเสียง (Reliability-Gated Adapter) จะช่วยลดผลกระทบของฟีเจอร์ที่เสียหาย และควบคุมความผันผวนของความแม่นยำให้มีค่าส่วนเบี่ยงเบนมาตรฐานต่ำ (Low SD) ข้ามรูปแบบการดัดแปลงที่ต่างกัน ได้ดีกว่าการรวมฟีเจอร์ด้วยน้ำหนักคงที่หรือไม่?
+    \item[\textbf{RQ3 (แก้ปัญหา CG3):}] การแช่แข็งโมเดลหลัก (Frozen Backbone) แล้วฝึกฝนเฉพาะโมดูล Adapter ขนาดเล็ก ร่วมกับการค้นหาด้วยดัชนี FAISS จะมีจุดสมดุล (Trade-off) ระหว่างความแม่นยำในการค้นหาเพลง กับเวลาที่ใช้ประมวลผล (Query Latency) และการใช้หน่วยความจำ บนเครื่องคอมพิวเตอร์ทั่วไป (Local PC) อย่างไร?
+\end{description}
+
+%-----------------------------------------------%
+% 5. Research Objectives
+%-----------------------------------------------%
+\section{วัตถุประสงค์ของโครงงาน (Research Objectives)}
+
+\begin{enumerate}
+    \item เพื่อศึกษาและเปรียบเทียบความแม่นยำในการค้นหาเพลง (Recall@1) เมื่อผสานคุณลักษณะโครงสร้างดนตรี (คอร์ดและจังหวะ) เข้ากับเวกเตอร์เนื้อเสียง ภายใต้การดัดแปลงเสียงหลายชนิดผสมกันที่ไม่เคยพบมาก่อน (\textbf{ตอบ RQ1 / แก้ CG1})
+    \item เพื่อออกแบบและพัฒนาโมดูล \textbf{Reliability-Gated Adapter} สำหรับปรับถ่วงน้ำหนักคุณลักษณะแต่ละด้านอัตโนมัติตามสภาพเสียง พร้อมทั้งประเมินความเสถียรของผลลัพธ์ผ่านค่าส่วนเบี่ยงเบนมาตรฐาน (Low SD) และการทดสอบนัยสำคัญทางสถิติเทียบกับวิธีพื้นฐาน (\textbf{ตอบ RQ2 / แก้ CG2})
+    \item เพื่อวิเคราะห์ประสิทธิภาพการใช้งานจริงในด้านเวลาค้นหา (Query Latency), การใช้หน่วยความจำ (RAM), และขนาดโมเดล บนเครื่องคอมพิวเตอร์ส่วนบุคคล (\textbf{ตอบ RQ3 / แก้ CG3})
+\end{enumerate}
+
+%-----------------------------------------------%
+% 6. Methodology
+%-----------------------------------------------%
+\section{วิธีการดำเนินงานวิจัย (Methodology)}
+
+\subsection{ภาพรวมกระบวนการดำเนินงานวิจัยและสถาปัตยกรรม (Proposed Architecture \& Workflow Overview)}
+
+ภาพที่ \ref{fig:workflow} แสดงภาพรวมกระบวนการดำเนินงานวิจัยและกรอบแนวคิดของสถาปัตยกรรมที่นำเสนอ (โดยกล่องเส้นประสีแดงแสดงส่วนที่งานวิจัยนี้พัฒนาเพิ่มเติมเพื่อแก้ปัญหา \textbf{CG1--CG3})
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{width=0.98\textwidth}
+\begin{tikzpicture}[
+    node distance=0.8cm and 1.0cm,
+    box/.style={rectangle, rounded corners=4pt, draw=black!75, thick, fill=gray!10, text width=3.5cm, align=center, minimum height=1.3cm, font=\small},
+    ourbox/.style={rectangle, rounded corners=4pt, draw=red!80!black, very thick, fill=red!6, text width=3.8cm, align=center, minimum height=1.4cm, font=\small},
+    arrow/.style={-{Stealth[length=3mm, width=2mm]}, thick, draw=black!80}
+]
+    % Input
+    \node[box, fill=blue!8] (input) {\textbf{คลิปเสียง Query (5s / 10s)}\\ปรับความดัง $-14$ LUFS\\(ดัดแปลงผสม Unseen Chains)};
+
+    % 3 Branches
+    \node[box, above right=0.6cm and 1.2cm of input] (b1) {\textbf{1. Acoustic Backbone}\\Frozen NMFP Triplet CNN\\$\mathbf{z}_a$ (128-D)\\{\scriptsize \textit{[ยืมจาก NMFP P4]}}};
+    \node[ourbox, right=1.2cm of input] (b2) {\textbf{2. โครงสร้างดนตรี (แก้ CG1)}\\CQT Chroma $\mathbf{z}_h$ (12-D)\\+ Onset Beat $\mathbf{z}_r$ (16-D)\\{\scriptsize \textit{[ต่อยอด Chromaprint P2 / HashWave P5]}}};
+    \node[ourbox, below right=0.6cm and 1.2cm of input] (b3) {\textbf{3. วัดความสมบูรณ์เสียง}\\SNR \& Spectral Entropy\\$\mathbf{r}_{\text{rel}}$\\{\scriptsize \textit{[ส่วนที่งานเราเพิ่มใหม่]}}};
+
+    % Gate & Adapter
+    \node[ourbox, right=1.3cm of b2, text width=4.0cm] (gate) {\textbf{Reliability-Gated Adapter}\\{\textbf{(แก้ CG2 \& CG3)}}\\คำนวณน้ำหนักอัตโนมัติ $\mathbf{w}=[w_a,w_h,w_r]$\\พารามิเตอร์ $<100\text{k}$ (ฝึกด้วย Triplet Loss)};
+
+    % Output / FAISS
+    \node[box, fill=green!10, right=1.2cm of gate, text width=3.4cm] (faiss) {\textbf{ค้นหาด้วย FAISS Index}\\(คลัง FMA 10,000 เพลง)\\วัดผล Recall@1, \textbf{Low SD},\\Latency $< 50$ ms};
+
+    % Arrows
+    \draw[arrow] (input.east) -- ++(0.4,0) |- (b1.west);
+    \draw[arrow] (input.east) -- (b2.west);
+    \draw[arrow] (input.east) -- ++(0.4,0) |- (b3.west);
+
+    \draw[arrow] (b1.east) -| ([xshift=-0.5cm]gate.west) -- (gate.west);
+    \draw[arrow] (b2.east) -- (gate.west);
+    \draw[arrow] (b3.east) -| ([xshift=-0.5cm]gate.west) -- (gate.west);
+
+    \draw[arrow] (gate.east) -- (faiss.west);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{แผนภาพกรอบแนวคิดและกระบวนการทำงานของระบบ (กล่องขอบสีแดงคือส่วนที่งานวิจัยนี้พัฒนาเพิ่มเพื่อแก้ช่องว่างวิจัย CG1--CG3)}
+\label{fig:workflow}
+\end{figure}
+
+ระบบรับคลิปเสียง Query ความยาว 5 วินาที หรือ 10 วินาที ปรับระดับความดังมาตรฐานที่ $-14$ LUFS และส่งสัญญาณเข้าสู่ 3 แขนงขนานกัน:
+\begin{itemize}
+    \item \textbf{Branch 1 (Acoustic Backbone):} ส่งเข้า Frozen NMFP Triplet CNN \cite{araz2025enhancing} เพื่อสกัด Acoustic Vector ขนาด 128 มิติ ($\mathbf{z}_a$)
+    \item \textbf{Branch 2 (Musical Structure --- การสกัดและยุบรวมโครงสร้างดนตรีข้ามเวลา):}
+    \begin{itemize}
+        \item \textit{Harmonic Feature ($\mathbf{z}_h \in \mathbb{R}^{12}$):} ใช้ Librosa \cite{mcfee2015librosa} คำนวณ Global Tuning Estimation เพื่อชดเชยการเพี้ยนระดับเสี้ยวเสียง (Microtone / Cents) แล้วสกัดเมทริกซ์ CQT Chroma ขนาด $12 \times T$ เฟรม จากนั้นยุบรวมตามแกนเวลาด้วยการหาค่าเฉลี่ยข้ามเฟรม (Temporal Mean Pooling: $\bar{\mathbf{c}} = \frac{1}{T}\sum_{t=1}^T \mathbf{c}_t$) แล้วปรับขนาดเป็นเวกเตอร์หนึ่งหน่วย ($\mathbf{z}_h = \bar{\mathbf{c}} / \|\bar{\mathbf{c}}\|_2$) ขนาด 12 มิติ
+        \item \textit{Rhythmic Feature ($\mathbf{z}_r \in \mathbb{R}^{16}$):} สกัดกราฟความแรงจังหวะเริ่มต้นของตัวโน้ตตามเวลา (Onset Strength Envelope: $o(t), \; t=1,\dots,T$) แล้วแปลงจากหลายเฟรมให้เหลือเวกเตอร์ขนาดคงที่ 16 มิติ ($\mathbf{z}_r$) ด้วยการแบ่งช่วงเวลาออกเป็น 16 ช่วงเท่ากัน (16-Bin Temporal Interpolation / Sub-segment Averaging) ซึ่งรองรับทั้งคลิปความยาว 5 วินาทีและ 10 วินาทีให้ได้มิติเท่ากันเสมอ จากนั้นทำ $L_2$-normalization ($\mathbf{z}_r = \tilde{\mathbf{o}} / \|\tilde{\mathbf{o}}\|_2$)
+    \end{itemize}
+    \item \textbf{Branch 3 (Signal Reliability Estimator --- การประมาณคุณภาพสัญญาณแบบไม่ต้องมีต้นฉบับ):} เนื่องจากในการใช้งานจริงระบบได้รับเฉพาะคลิป Query โดยไม่มีสัญญาณต้นฉบับมาลบเทียบ ระบบจึงสกัดเวกเตอร์คุณภาพสัญญาณ 2 มิติ $\mathbf{r}_{\text{rel}} = [\widehat{\text{SNR}}_{\text{norm}}, \; \tilde{H}_{\text{spec}}]^T \in \mathbb{R}^2$ จาก 2 มุมมองที่เสริมกัน (แกนเวลาและแกนความถี่) ดังนี้:
+    \begin{enumerate}
+        \item \textit{การประมาณค่า $P_{\text{noise}}$ และ $\widehat{\text{SNR}}$ ในแกนเวลาตอนค้นหาจริง (Order-Statistic Blind Noise-Floor Estimation):} แบ่งสัญญาณเสียง Query เป็นเฟรมสั้นๆ แล้วคำนวณพลังงาน $\text{RMS}$ ของแต่ละเฟรม $E(t)$ โดยใช้ค่าเฉลี่ยพลังงานทุกเฟรมแทนพลังงานสัญญาณ $P_{\text{signal}} = \text{mean}(E(t)^2)$ และใช้เปอร์เซ็นไทล์ที่ 10 ($P_{10}$) ของเฟรมที่พลังงานต่ำสุดเป็นตัวแทนพื้นเสียงรบกวน $P_{\text{noise}} = \text{Percentile}_{10}(E(t)^2)$ จากนั้นปรับสเกลให้อยู่ในช่วง $[0, 1]$ โดยใช้ค่าขอบเขต $[\text{SNR}_{\min}^{\text{train}}, \text{SNR}_{\max}^{\text{train}}]$ (เช่น $[-5, 40]\text{ dB}$) ที่คำนวณและล็อกค่าไว้จาก \textbf{ชุดฝึก (Train Set) เท่านั้น} เพื่อป้องกันไม่ให้ข้อมูลชุดทดสอบรั่วไหล (No Test-Set Leakage):
+        \begin{equation}
+            \widehat{\text{SNR}}_{\text{dB}} = 10 \log_{10}\left(\frac{P_{\text{signal}}}{P_{\text{noise}} + \epsilon}\right), \quad \widehat{\text{SNR}}_{\text{norm}} = \text{clip}\!\left(\frac{\widehat{\text{SNR}}_{\text{dB}} - \text{SNR}_{\min}^{\text{train}}}{\text{SNR}_{\max}^{\text{train}} - \text{SNR}_{\min}^{\text{train}}}, \; 0, \; 1\right)
+        \end{equation}
+        \item \textit{การวัดเอนโทรปีความแบนราบของความถี่ (Normalized Spectral Peak Entropy --- $\tilde{H}_{\text{spec}}$):} เพื่อรองรับกรณีที่เพลงมีความดังต่อเนื่องไม่มีจังหวะเงียบ (เช่น เพลงร็อก/EDM หรือผ่าน Hard Limiter ซึ่งทำให้ $P_{\text{noise}}$ ในแกนเวลาสูงขึ้น) ระบบจะวัดการกระจายตัวของพลังงานในแกนความถี่ควบคู่กัน โดยหารด้วย $\log_2(K)$ เพื่อให้มีสเกลอยู่ในช่วง $[0, 1]$:
+        \begin{equation}
+            \tilde{H}_{\text{spec}} = -\frac{1}{\log_2(K)} \sum_{k=1}^K p_k \log_2 (p_k + \epsilon) \in [0, 1], \quad \text{โดยที่ } p_k = \frac{|X(f_k)|^2}{\sum_{j=1}^K |X(f_j)|^2}
+        \end{equation}
+        หากเป็นเพลงที่ดังต่อเนื่องแต่เสียงสะอาด พลังงานจะยังคงกระจุกตัวเฉพาะที่ความถี่ของตัวโน้ตดนตรี ($\tilde{H}_{\text{spec}}$ ต่ำใกล้ $0$) แต่หากถูกทำลายด้วยเสียงรบกวนหรือการดัดแปลงอย่างหนัก พลังงานจะฟุ้งกระจายไปทุกความถี่ ($\tilde{H}_{\text{spec}}$ สูงเข้าใกล้ $1$)
+    \end{enumerate}
+\end{itemize}
+
+\subsection{กลไกถ่วงน้ำหนักและการผสานเวกเตอร์ (Reliability Gating Mechanism)}
+
+แทนที่จะนำ $\widehat{\text{SNR}}_{\text{norm}}$ และ $\tilde{H}_{\text{spec}}$ มาบวกเฉลี่ยเป็นค่าเดียว ระบบจะคงไว้เป็นเวกเตอร์ 2 มิติ $\mathbf{r}_{\text{rel}} \in \mathbb{R}^2$ แล้วนำมาเรียงต่อ (Concatenate) กับเวกเตอร์ทั้ง 3 แขนง ส่งเข้าสู่ Gating Network (MLP ขนาดเล็ก 2 เลเยอร์) เพื่อให้เมทริกซ์น้ำหนัก $\mathbf{W}_g$ เรียนรู้ทิศทางความสัมพันธ์ (เครื่องหมายบวก/ลบ) และแยกแยะรูปแบบความเสียหายเพื่อคำนวณเวกเตอร์น้ำหนักไดนามิก $\mathbf{w} = [w_a, w_h, w_r]$ อัตโนมัติรายคลิป:
+\begin{equation}
+    \mathbf{w} = \text{Softmax}\left( \mathbf{W}_g \cdot [\mathbf{z}_a \,\|\, \mathbf{z}_h \,\|\, \mathbf{z}_r \,\|\, \mathbf{r}_{\text{rel}}] + \mathbf{b}_g \right)
+\end{equation}
+จากนั้นสร้างเวกเตอร์ลายนิ้วมือรวม $\mathbf{z}_{\text{fused}}$ และปรับให้เป็นเวกเตอร์หนึ่งหน่วย ($L_2$-normalization):
+\begin{equation}
+    \mathbf{z} = \text{Adapter}\left( w_a \mathbf{z}_a + w_h \mathbf{z}_h + w_r \mathbf{z}_r \right), \quad \hat{\mathbf{z}} = \frac{\mathbf{z}}{\|\mathbf{z}\|_2}
+\end{equation}
+
+\subsection{ฟังก์ชันเป้าหมายและการฝึกฝน (Loss Function \& Training Strategy)}
+
+การฝึกฝนปรับเฉพาะพารามิเตอร์ของ Gating Network และ Adapter ($< 100{,}000$ พารามิเตอร์) โดยใช้ \textbf{Triplet Margin Loss บนระยะ Cosine Distance}:
+\begin{equation}
+    \mathcal{L}_{\text{triplet}}(a, p, n) = \max\Big(0, \; \mathcal{D}(\hat{\mathbf{z}}_a, \hat{\mathbf{z}}_p) - \mathcal{D}(\hat{\mathbf{z}}_a, \hat{\mathbf{z}}_n) + \alpha\Big)
+\end{equation}
+โดยที่ $\hat{\mathbf{z}}_a$ คือ Query ที่ถูกดัดแปลง (Anchor), $\hat{\mathbf{z}}_p$ คือเพลงต้นฉบับเดียวกัน (Positive), $\hat{\mathbf{z}}_n$ คือเพลงอื่น (Negative), $\alpha = 0.25$ คือ Margin และ $\mathcal{D}(\mathbf{u},\mathbf{v}) = 1 - \frac{\mathbf{u}\cdot\mathbf{v}}{\|\mathbf{u}\|_2\|\mathbf{v}\|_2}$
+
+เพื่อป้องกันปัญหา Gate Collapse ในขั้นตอนการฝึก ระบบใช้ \textbf{Online Semi-Hard Negative Mining} ร่วมกับการทำ \textbf{Modality Dropout ($p=0.2$)} บน Acoustic Branch เพื่อบีบให้โมเดลเรียนรู้การใช้โครงสร้างดนตรี
+
+\subsection{ชุดข้อมูลและการจัดเตรียมข้อมูล (Datasets and Experimental Protocol)}
+
+ใช้ชุดข้อมูล Free Music Archive (FMA-medium) \cite{defferrard2017fma} จำนวน 10,000 แทร็ก (แทร็กละ 30 วินาที) โดยแบ่งชุดข้อมูลตาม Track ID เพื่อป้องกัน Data Leakage:
+\begin{itemize}
+    \item \textbf{Train Set (2,000 แทร็ก):} ฝึกฝน Adapter ด้วยการดัดแปลงเดี่ยว (Single Seen Transformations)
+    \item \textbf{Validation Set (500 แทร็ก):} ใช้ปรับแต่ง Hyperparameters และจูนค่า Threshold $\tau^*$ สำหรับ Fixed FPR
+    \item \textbf{Test Set (1,000 แทร็ก):} ทดสอบเฉพาะชุดการโจมตีแบบผสม (Held-out Unseen Compound Chains)
+    \item \textbf{Reference Catalog (10,000 แทร็ก):} สร้าง FAISS Index เต็มชุดสำหรับค้นคืน
+\end{itemize}
+
+\noindent\textbf{จริยธรรมการใช้ข้อมูลและโปรโตคอลเปรียบเทียบที่เป็นธรรม (Data Ethics \& Fair Evaluation Protocol):} ชุดข้อมูล FMA-medium \cite{defferrard2017fma} และ Library of Congress National Jukebox ที่ใช้ในงานวิจัยนี้เป็นข้อมูลเปิดภายใต้สัญญาอนุญาต Creative Commons / Public Domain เพื่อการศึกษาวิจัยเท่านั้น ไม่มีการเก็บข้อมูลส่วนบุคคล และเพื่อขจัดอคติจากการเปรียบเทียบข้ามบทความ (Cross-paper Protocol Bias) ทุกโมเดลเปรียบเทียบ (Baselines) จะถูกประเมินบนชุดแบ่งข้อมูลเดียวกัน (Fixed Track-ID Split) และใช้ชุดการโจมตีเดียวกันทั้งหมด
+
+ตารางที่ \ref{tab:chains} แสดงรายละเอียดของชุดการโจมตีแบบผสมในขั้นตอนประเมินผล
+
+\begin{table}[H]
+\centering
+\caption{รายละเอียดชุดการโจมตีแบบผสมที่ไม่เคยพบมาก่อน (Unseen Compound Transformation Chains)}
+\label{tab:chains}
+\begin{adjustbox}{width=\textwidth}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{ชุดลูกโซ่การโจมตี} & \textbf{ขั้นตอนการดัดแปลงต่อเนื่อง (Pipeline)} & \textbf{ผลกระทบทางสเปกตรัมที่เจาะจง} \\
+\hline
+\textbf{Chain A: Pitch + EQ + Codec} & Pitch Shift ($\pm 1.5$ st) $\rightarrow$ 3-Band Parametric EQ $\rightarrow$ MP3 (96 kbps) & เลื่อนจุดพีกความถี่ บิดเบือนคีย์ และตัดย่านความถี่สูง \\
+\hline
+\textbf{Chain B: Tempo + Filtering} & Time-Stretch ($0.85\times$) $\rightarrow$ Low-pass Filter (4 kHz) $\rightarrow$ AAC (64 kbps) & บิดเบือนมิติเวลา และจำกัดแบนด์วิดท์อย่างรุนแรง \\
+\hline
+\textbf{Chain C: Resampling + Dynamics + Noise} & Resampling (8 kHz) $\rightarrow$ Hard Limiter / Overdrive $\rightarrow$ Noise (SNR 10 dB) & ทำลาย Texture ของเสียง และบิดเบือน Dynamic Range \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsection{โมเดลเปรียบเทียบและการทดลองแยกชิ้นส่วน (Baselines \& Ablations)}
+
+ทุกวิธีการเปรียบเทียบใช้ชุดข้อมูลเริ่มต้น การแบ่งข้อมูล (Fixed Track-ID Split) และเกณฑ์การประเมินเดียวกันทั้งหมด โดยเลือกพารามิเตอร์ที่ดีที่สุดจาก Validation Set เท่านั้น แล้วล็อกค่าพารามิเตอร์ทั้งหมด (\textbf{Configuration Locked}) ก่อนนำไปประเมินผลขั้นสุดท้ายบนชุดทดสอบ Test Set เพียงครั้งเดียวเพื่อป้องกัน Data Leakage:
+\begin{itemize}
+    \item \textbf{โมเดลเปรียบเทียบ (Baselines):} Dejavu \cite{dejavu2013}, Chromaprint \cite{lalinsky2011chromaprint}, PeakNetFP \cite{cortes2025peaknetfp}, NMFP-Triplet \cite{araz2025enhancing}, และ Fixed-Weight Concatenation
+    \item \textbf{การทดลองแยกชิ้นส่วน (Ablation Matrix M1--M5) และวัตถุประสงค์ของการเปรียบเทียบ:}
+    \begin{itemize}
+        \item \textbf{M1 (Acoustic ล้วน --- $\mathbf{z}_a$):} จุดอ้างอิงพื้นฐานเมื่อใช้เฉพาะสเปกโตรแกรมจาก Frozen NMFP
+        \item \textbf{M2 (Acoustic + Chroma --- $\mathbf{z}_a, \mathbf{z}_h$):} เทียบกับ M1 เพื่อตรวจว่าโครงสร้างคอร์ด 12 โน้ตช่วยกู้ความแม่นยำเมื่อเจอ Pitch Shift + EQ หรือไม่ (\textbf{ตอบ RQ1})
+        \item \textbf{M3 (Acoustic + Onset --- $\mathbf{z}_a, \mathbf{z}_r$):} เทียบกับ M1 เพื่อตรวจว่าโครงสร้างจังหวะเคาะช่วยพยุงความแม่นยำเมื่อความถี่ถูกตัดทอนหรือไม่ (\textbf{ตอบ RQ1})
+        \item \textbf{M4 (Fixed Fusion 3 แขนง --- น้ำหนักคงที่):} เทียบกับ M1--M3 เพื่อดูผลของการรวมทุกคุณลักษณะด้วยน้ำหนักเท่ากันตายตัว
+        \item \textbf{M5 (Proposed Full Reliability-Gated Adapter --- 2D Conditioning $\mathbf{r}_{\text{rel}} \in \mathbb{R}^2$):} เทียบกับ M4 เพื่อพิสูจน์ว่ากลไกถ่วงน้ำหนักอัตโนมัติตามสภาพเสียงช่วยลดค่าความผันผวน (\textbf{Low SD}) ได้ดีกว่าน้ำหนักคงที่หรือไม่ (\textbf{ตอบ RQ2}) พร้อมทั้งมี \textbf{Sub-ablation (M5a: 1D Scalar Average $r_{\text{rel}} = \frac{1}{2}(\widehat{\text{SNR}}_{\text{norm}} + (1 - \tilde{H}_{\text{spec}}))$ vs. M5: 2D Vector $\mathbf{r}_{\text{rel}} \in \mathbb{R}^2$)} เพื่อพิสูจน์ว่าการแยกส่ง 2 ค่าเข้า Gating MLP ช่วยให้โมเดลรับมือกับเอฟเฟกต์ที่ทำลายเฉพาะความถี่หรือเฉพาะเวลาได้ดีกว่าการยุบรวมเป็นตัวเลขเดียวจริงหรือไม่
+    \end{itemize}
+\end{itemize}
+
+\subsection{การประเมินผล สมมติฐานทางสถิติ และการทดสอบ (Evaluation Metrics \& Statistical Hypotheses)}
+
+\begin{itemize}
+    \item \textbf{ตัวชี้วัดความแม่นยำหลัก (Primary Accuracy Metrics):} Top-1 Hit Rate (HR@1 / Recall@1), Mean Reciprocal Rank (MRR), และ Recall@1 ที่ Fixed FPR $\le 10^{-4}$
+    \item \textbf{ตัวชี้วัดความเสถียรและความทนทาน (Low SD Metrics):} ส่วนเบี่ยงเบนมาตรฐานข้ามระดับความรุนแรง ($\sigma_{\text{severities}}$) และ Sample SD ข้าม 5 Random Seeds $[42, 123, 456, 789, 2026]$
+    \item \textbf{สมมติฐานทางสถิติและการทดสอบ (Statistical Hypotheses):} ทดสอบด้วย Paired Wilcoxon Signed-Rank Test ($\alpha = 0.05$) และ Friedman Test พร้อม Nemenyi Post-hoc Correction โดยตั้งสมมติฐานหลักดังนี้:
+    \begin{itemize}
+        \item \textit{สมมติฐานว่าง ($H_0$):} วิธีที่นำเสนอ (M5) ให้ค่าความแม่นยำ Recall@1 ไม่แตกต่างจากวิธีพื้นฐาน (M1, M4) และไม่ได้ลดความผันผวนของผลลัพธ์บนชุดทดสอบ Unseen Compound Chains
+        \item \textit{สมมติฐานทางเลือก ($H_1$):} วิธีที่นำเสนอ (M5) ให้ค่า Recall@1 สูงกว่าวิธีพื้นฐานอย่างมีนัยสำคัญทางสถิติ ($p < 0.05$) และมีค่าส่วนเบี่ยงเบนมาตรฐานต่ำกว่า (\textbf{Low SD}) ข้ามทุกรอบการสุ่ม
+    \end{itemize}
+    \item \textbf{ประสิทธิภาพของระบบ (Efficiency Metrics):} Query Latency ($< 50$ ms), Peak RAM ($< 2$ GB), Peak VRAM ($< 4$ GB จาก 8 GB) และ Model Size ($< 100\text{k}$ params) บนเครื่อง Local PC (Ryzen 7 9800X3D / RTX 5060 Ti 8GB VRAM) (\textbf{ตอบ RQ3})
+\end{itemize}
+
+%-----------------------------------------------%
+% 7. Scope and Limitations
+%-----------------------------------------------%
+\section{ขอบเขตและข้อจำกัดของการวิจัย (Scope and Limitations)}
+
+\begin{enumerate}
+    \item \textbf{ขอบเขต (Scope):}
+    \begin{itemize}
+        \item ศึกษาบนชุดข้อมูล FMA-medium (ดนตรีสากล 10,000 แทร็ก)
+        \item เน้นการค้นคืนแบบ Near-duplicate Audio Retrieval จากคลิปสั้นความยาว 5 วินาที และ 10 วินาที
+        \item ประเมินความทนทานต่อการดัดแปลงผสม 3 รูปแบบหลัก (Chains A, B, C) ภายใต้ทรัพยากร Local PC
+    \end{itemize}
+    \item \textbf{ข้อจำกัด (Limitations):}
+    \begin{itemize}
+        \item ไม่ครอบคลุมการระบุเพลงคัฟเวอร์ข้ามผู้ขับร้อง (Cover Song Identification)
+        \item ไม่ครอบคลุมสัญญาณเสียงพูดล้วน (Speech/Podcast) หรือเสียงสิ่งแวดล้อมที่ไม่มีโครงสร้างดนตรี
+    \end{itemize}
+\end{enumerate}
+
+%-----------------------------------------------%
+% 8. Preliminary Results and Expected Results
+%-----------------------------------------------%
+\section{ผลการทดลองเบื้องต้นและผลลัพธ์ที่คาดว่าจะได้รับ (Preliminary \& Expected Results)}
+
+\subsection{ผลการทดลองนำร่อง (Proof-of-Concept Pilot Study)}
+
+ผู้วิจัยได้ทำการทดลองนำร่องบนเครื่อง Local PC โดยใช้เพลงจริง 95 รายการจาก Library of Congress (LoC) National Jukebox แบ่ง Train (59), Val (16), Test (20) ทำซ้ำ 5 Random Seeds แยก Track ID เด็ดขาด ผลการประเมิน Top-1 Accuracy ($\text{Mean} \pm \text{SD}$) แสดงในตารางที่ \ref{tab:pilot_results}
+
+\begin{table}[H]
+\centering
+\caption{ผลการทดลองนำร่องเปรียบเทียบความแม่นยำ Top-1 Accuracy (\%) ข้ามสภาพเสียงที่ไม่เคยพบมาก่อน}
+\label{tab:pilot_results}
+\begin{adjustbox}{width=\textwidth}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\multirow{2}{*}{\textbf{สภาพเสียงที่ทดสอบ}} & \multicolumn{2}{c|}{\textbf{คลิป 5 วินาที}} & \multicolumn{2}{c|}{\textbf{คลิป 10 วินาที}} \\
+\cline{2-5}
+ & \textbf{Baseline ดั้งเดิม} & \textbf{โมเดลต้นแบบที่เสนอ} & \textbf{Baseline ดั้งเดิม} & \textbf{โมเดลต้นแบบที่เสนอ} \\
+\hline
+Clean (เสียงปกติ) & $100.0 \pm 0.0\%$ & $\mathbf{100.0 \pm 0.0\%}$ & $98.0 \pm 2.7\%$ & $\mathbf{100.0 \pm 0.0\%}$ \\
+\hline
+Pitch Shift เดี่ยว & $1.0 \pm 2.2\%$ & $\mathbf{45.0 \pm 12.7\%}$ & $2.0 \pm 2.7\%$ & $\mathbf{51.0 \pm 11.9\%}$ \\
+\hline
+EQ เดี่ยว & $100.0 \pm 0.0\%$ & $\mathbf{100.0 \pm 0.0\%}$ & $98.0 \pm 2.7\%$ & $\mathbf{99.0 \pm 2.2\%}$ \\
+\hline
+\textbf{Unseen: Pitch + EQ} & $1.0 \pm 2.2\%$ & $\mathbf{45.0 \pm 5.0\%}$ & $5.0 \pm 5.0\%$ & $\mathbf{38.0 \pm 10.4\%}$ \\
+\hline
+\textbf{Unseen: Pitch + EQ + Noise} & $0.0 \pm 0.0\%$ & $\mathbf{10.0 \pm 6.1\%}$ & $1.0 \pm 2.2\%$ & $\mathbf{12.0 \pm 2.7\%}$ \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+ผลการทดลองยืนยันว่าการผสานโครงสร้างดนตรีสามารถกอบกู้ประสิทธิภาพในสภาวะ Unseen Pitch+EQ จาก $1.0\%$ ขึ้นมาเป็น $45.0\%$ พร้อมทั้งคุมค่า Standard Deviation ให้ต่ำเพียง $\pm 5.0\%$ ซึ่งเป็นหลักฐานเชิงประจักษ์ในการพัฒนาต่อยอดสู่ระบบฉบับเต็ม
+
+\subsection{ผลลัพธ์ที่คาดว่าจะได้รับ (Expected Results / Deliverables)}
+
+\begin{itemize}
+    \item \textbf{โมเดลและซอฟต์แวร์:} สถาปัตยกรรม Music-Structure-Aware Reliability-Gated Adapter (PyTorch Checkpoint) พร้อมระบบดัชนี FAISS และสคริปต์สกัดคุณลักษณะ
+    \item \textbf{องค์ความรู้ทางวิชาการ:} รายงานผลการประเมิน Compositional Generalization และข้อพิสูจน์ทางสถิติเรื่อง Low SD บนชุดทดสอบการดัดแปลงผสม
+    \item \textbf{การเผยแพร่ผลงาน:} บทความวิจัยฉบับสมบูรณ์พร้อมส่งตีพิมพ์ในการประชุมวิชาการระดับชาติหรือนานาชาติด้าน AI/Signal Processing
+\end{itemize}
+
+%-----------------------------------------------%
+% 9. Research Location
+%-----------------------------------------------%
+\section{สถานที่ทำวิจัย (Research Location)}
+
+วิทยาลัยการคอมพิวเตอร์ มหาวิทยาลัยขอนแก่น
+
+%-----------------------------------------------%
+% 10. Timeline
+%-----------------------------------------------%
+\section{แผนและระยะเวลาดำเนินการ (Timeline / Gantt Chart)}
+
+\begin{table}[H]
+\centering
+\caption{แผนการดำเนินงานวิจัยตลอดปีการศึกษา 2569--2570}
+\label{tab:timeline}
+\begin{adjustbox}{width=\textwidth}
+\begin{tabular}{|p{0.4\textwidth}*{12}{|>{\centering\arraybackslash}p{0.03\textwidth}}|}
+\hline
+\multirow{2}{*}{\textbf{กิจกรรมการดำเนินงาน}} & \multicolumn{6}{c|}{\textbf{ปีการศึกษา 2569}} & \multicolumn{6}{c|}{\textbf{ปีการศึกษา 2570}} \\
+\cline{2-13}
+ & มิ.ย. & ก.ค. & ส.ค. & ก.ย. & ต.ค. & พ.ย. & ธ.ค. & ม.ค. & ก.พ. & มี.ค. & เม.ย. & พ.ค. \\
+\hline
+1. กำหนดหัวข้อวิจัยและศึกษาเบื้องต้น \on[1] \off[11] \\ \hline
+2. ทบทวนวรรณกรรมและสังเคราะห์ GAP \off[1] \on[2] \off[9] \\ \hline
+3. กำหนดคำถามวิจัยและระเบียบวิธี \off[2] \on[1] \off[9] \\ \hline
+4. ออกแบบสถาปัตยกรรมและทดลอง Pilot \off[2] \on[2] \off[8] \\ \hline
+5. รวบรวมและจัดเตรียมชุดข้อมูล FMA \off[3] \on[2] \off[7] \\ \hline
+6. พัฒนาและฝึกฝนโมเดล Adapter \off[5] \on[4] \off[3] \\ \hline
+7. ประเมินผลบน Unseen Chains \off[8] \on[2] \off[2] \\ \hline
+8. ทดสอบเปรียบเทียบ Baselines และสถิติ \off[9] \on[2] \off[1] \\ \hline
+9. วิเคราะห์ผลและจัดทำเล่มรายงานวิจัย \off[10] \on[2] \\ \hline
+10. นำเสนอโครงงานและสอบจบ \off[11] \on[1] \\ \hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+%-----------------------------------------------%
+% 11. Resources and Budget
+%-----------------------------------------------%
+\section{ทรัพยากรและงบประมาณ (Resources and Budget)}
+
+\subsection{ทรัพยากรด้านฮาร์ดแวร์และซอฟต์แวร์ (Project Resources)}
+
+\begin{itemize}
+    \item \textbf{ฮาร์ดแวร์สำหรับประมวลผล:} AMD Ryzen 7 9800X3D, GPU NVIDIA GeForce RTX 5060 Ti (8 GB VRAM), RAM 32 GB
+    \item \textbf{ภาษาและสภาพแวดล้อมการพัฒนา:} Python 3.11+, PyTorch 2.x, FAISS-CPU/GPU, Librosa, Scipy, NumPy
+    \item \textbf{ชุดข้อมูลการวิจัย:} Free Music Archive (FMA-medium) จำนวน 10,000 แทร็ก
+\end{itemize}
+
+\subsection{งบประมาณดำเนินโครงการ (Budget)}
+
+การดำเนินงานอาศัยทรัพยากรคอมพิวเตอร์ส่วนบุคคลและชุดข้อมูลสาธารณะแบบเปิด (Open-access Datasets) จึงไม่มีค่าใช้จ่ายด้าน Hardware เพิ่มเติม ค่าใช้จ่ายหลักเกี่ยวข้องกับค่าจัดทำเอกสารรูปเล่มและค่าลงทะเบียนเผยแพร่บทความวิชาการ
+
+%-----------------------------------------------%
+% 12. References
+%-----------------------------------------------%
+\renewcommand{\refname}{บรรณานุกรม (References)}
+\bibliographystyle{unsrt}
+\bibliography{reference}
+
+%-----------------------------------------------%
+% ลายเซ็น
+%-----------------------------------------------%
+\vspace{2em}
+\begin{flushright}
+\begin{tabular}{>{\centering\arraybackslash}p{0.4\textwidth}}
+ลงชื่อผู้ทำโครงงาน \dotfill \\
+(\firstStudentPrefixTH\ \firstStudentNameTH) \\
+วันที่ \dotfill/\dotfill/\dotfill \\[1.5em]
+ลงชื่อผู้ทำโครงงาน \dotfill \\
+(\secondStudentPrefixTH\ \secondStudentNameTH) \\
+วันที่ \dotfill/\dotfill/\dotfill
+\end{tabular}
+\end{flushright}
+
+\end{document}
+

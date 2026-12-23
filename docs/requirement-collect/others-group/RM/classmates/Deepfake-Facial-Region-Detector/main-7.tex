@@ -1,0 +1,932 @@
+\documentclass[20pt,a4paper]{article}
+%-----------------------------------------------%
+%ชื่อหัวข้อ (ภาษาไทย)
+\newcommand{\titleTH}{การประเมินความสามารถในการตรวจจับข้ามชุดข้อมูลและประสิทธิภาพการทำนายบนหน่วยประมวลผลกลางของตัวตรวจจับดีปเฟกขนาดเล็กที่ใช้บริเวณใบหน้า}
+%ชื่อหัวข้อ (ภาษาอังกฤษ)
+\newcommand{\titleEN}{Evaluating Cross-Dataset Generalization and CPU Inference Efficiency of a Lightweight Facial Region-Based Deepfake Detector}
+
+%รหัสนักศึกษาคนที่ 1
+\newcommand{\firstStudentId}{\dotfill} 
+%คำนำหน้า (ภาษาไทย) นักศึกษาคนที่ 1
+\newcommand{\firstStudentPrefixTH}{นาย/นางสาว} 
+%ชื่อ-สกุล (ภาษาไทย) นักศึกษาคนที่ 1
+\newcommand{\firstStudentNameTH}{\dotfill}
+%คำนำหน้า (ภาษาอังกฤษ) นักศึกษาคนที่ 1
+\newcommand{\firstStudentPrefixEN}{Mr./Ms.} 
+%ชื่อ-สกุล (ภาษาอังกฤษ) นักศึกษาคนที่ 1
+\newcommand{\firstStudentNameEN}{\dotfill} 
+
+%รหัสนักศึกษาคนที่ 2
+\newcommand{\secondStudentId}{\dotfill} 
+%คำนำหน้า (ภาษาไทย) นักศึกษาคนที่ 2
+\newcommand{\secondStudentPrefixTH}{นาย/นางสาว} 
+%ชื่อ-สกุล (ภาษาไทย) นักศึกษาคนที่ 2
+\newcommand{\secondStudentNameTH}{\dotfill}
+%คำนำหน้า (ภาษาอังกฤษ) นักศึกษาคนที่ 2
+\newcommand{\secondStudentPrefixEN}{Mr./Ms.} 
+%ชื่อ-สกุล (ภาษาอังกฤษ) นักศึกษาคนที่ 2
+\newcommand{\secondStudentNameEN}{\dotfill}
+\newcommand{\major}{ปัญญาประดิษฐ์}
+
+\newcommand{\advisor}{\dotfill}
+
+\input{_setting}
+
+\begin{document}
+\begin{center}
+\Large
+\textbf{เค้าโครงโครงงานปัญญาประดิษฐ์และรายงานความก้าวหน้า}
+\\
+\large
+วิทยาลัยการคอมพิวเตอร์ มหาวิทยาลัยขอนแก่น
+\end{center} 
+
+\noindent
+\begin{tabular}{@{}p{0.5\textwidth}@{}@{}p{0.5\textwidth}@{}}
+\\
+\textbf{ชื่อ (ภาษาไทย)} \firstStudentPrefixTH \firstStudentNameTH
+& \textbf{รหัสนักศึกษา} \firstStudentId
+\\ \textbf{ชื่อ (ภาษาอังกฤษ)} \firstStudentPrefixEN \firstStudentNameEN  & 
+\\
+ & 
+\\
+\textbf{ชื่อ (ภาษาไทย)} \secondStudentPrefixTH \secondStudentNameTH
+& \textbf{รหัสนักศึกษา} \secondStudentId
+\\ \textbf{ชื่อ (ภาษาอังกฤษ)} \secondStudentPrefixEN \secondStudentNameEN  &
+\\
+\end{tabular}
+
+\vspace{1em}
+\noindent \textbf{นักศึกษาระดับปริญญาตรี} หลักสูตรวิทยาศาตรบัณฑิต สาขาวิชา\major
+
+
+\vspace{1em}
+\noindent \textbf{อาจารย์ที่ปรึกษาโครงงาน} \advisor
+
+\noindent\rule{\textwidth}{0.1pt}
+
+%-----------------------------------------------%
+% 1. Research Title
+%-----------------------------------------------%
+
+\section{ชื่อหัวข้อโครงงาน (Research Title)}
+
+\begin{quote}
+\textbf{ชื่อหัวข้อ (ภาษาไทย):} \titleTH
+\end{quote}
+
+\begin{quote}
+\textbf{ชื่อหัวข้อ (ภาษาอังกฤษ):} \titleEN
+\end{quote}
+
+%-----------------------------------------------%
+% 2. Introduction and Motivation
+%-----------------------------------------------%
+
+\section{หลักการและเหตุผล (Introduction and Motivation)}
+
+\subsection{ความเป็นมา (Background and Motivation)}
+
+เทคโนโลยีการสลับใบหน้าด้วยการเรียนรู้เชิงลึก (Deepfake) สามารถสร้างวิดีโอที่มีความสมจริงสูง
+และอาจถูกนำไปใช้ในการขโมยอัตลักษณ์ การกลั่นแกล้งทางไซเบอร์ และการเผยแพร่ข้อมูลเท็จ~\cite{yasir2025lightweight}
+ตัวตรวจจับที่ใช้โครงข่ายประสาทเทียมแบบคอนโวลูชัน (CNN) ต้องใช้ทรัพยากรการคำนวณสูง
+จึงใช้งานได้ยากบนอุปกรณ์ที่มีทรัพยากรจำกัด เช่น โทรศัพท์เคลื่อนที่และอุปกรณ์ IoT~\cite{jabbar2025kan}
+งานวิจัยในช่วงปี ค.ศ.~2024--2026 จึงพัฒนาตัวตรวจจับขนาดเล็กหลายแนวทาง ได้แก่
+การใช้ฟีเจอร์ที่ออกแบบด้วยมือหรือฟีเจอร์เชิงความถี่ร่วมกับตัวจำแนกแบบตื้น~\cite{yasir2025lightweight,dutta2025wavedif}
+การใช้โครงข่ายแบบตื้น~\cite{jabbar2025kan}
+และการใช้ CNN ขนาดเล็ก~\cite{almuhaideb2025lightfakedetect,perelli2026robust,balafrej2024enhancing}
+
+อย่างไรก็ตาม ตัวตรวจจับที่ใช้งานจริงต้องรับมือกับวิดีโอที่สร้างจากวิธีการและแหล่งข้อมูลที่ไม่เคยพบระหว่างการฝึก
+Perelli และคณะพบว่า แม้การฝึกร่วมกับการจำลองการบีบอัดวิดีโอจะช่วยให้ตัวตรวจจับขนาดเล็กทนต่อการบีบอัดได้
+แต่ไม่ได้แก้ปัญหาความแตกต่างระหว่างชุดข้อมูล~\cite{perelli2026robust}
+ความสามารถในการตรวจจับข้ามชุดข้อมูล (Cross-Dataset Generalization) และต้นทุนการทำนายบนหน่วยประมวลผลกลาง (CPU)
+จึงเป็นสองปัจจัยที่ต้องพิจารณาร่วมกันก่อนนำตัวตรวจจับขนาดเล็กไปใช้งาน
+
+\subsection{ปัญหาวิจัยและข้อจำกัดทางเทคนิค (Research Problems and Technical Challenges)}
+
+\textbf{ปัญหาที่หนึ่ง ประสิทธิภาพของตัวตรวจจับขนาดเล็กลดลงเมื่อทดสอบข้ามชุดข้อมูล}
+Perelli และคณะฝึกตัวตรวจจับด้วย FaceForensics++ และทดสอบด้วย Celeb-DF v2
+โดยไม่ปรับแบบจำลองกับชุดข้อมูลปลายทาง ได้ค่า AUC ระดับเฟรมเฉลี่ยจาก 5 รอบ ร้อยละ 59.39 สำหรับ MobileNetV3Small แบบ Multi-Head (MH)
+ร้อยละ 61.52 สำหรับ EfficientNetV2B0--MH และร้อยละ 57.78 สำหรับ Xception--MH (ตารางที่ 10 ใน~\cite{perelli2026robust})
+ขณะที่งานอีกส่วนหนึ่งฝึกและทดสอบภายในชุดข้อมูลเดียวกันเท่านั้น~\cite{yasir2025lightweight,jabbar2025kan,almuhaideb2025lightfakedetect}
+
+\textbf{ปัญหาที่สอง งานที่ทบทวนรายงานต้นทุนการคำนวณด้วยเกณฑ์ที่เทียบเคียงกันไม่ได้}
+งานที่ทบทวนรายงานต้นทุนด้วยเกณฑ์ต่างกัน ได้แก่ เวลาบน CPU เฉพาะขั้นจำแนก (ตารางที่ 4 ใน~\cite{yasir2025lightweight})
+เวลาบน CPU รุ่น Tegra K1 ที่ได้จากการประมาณด้วยเครื่องมือ ไม่ได้วัดจริง~\cite{jabbar2025kan}
+เวลาบน GPU รุ่น A100 (ตารางที่ 1 ใน~\cite{almuhaideb2025lightfakedetect})
+จำนวนพารามิเตอร์และ MFLOPs (ตารางที่ 7 ใน~\cite{perelli2026robust}; ตารางที่ 4 ใน~\cite{balafrej2024enhancing})
+และความซับซ้อนเชิงอะซิมโทติก (ตารางที่ 1--2 ใน~\cite{dutta2025wavedif})
+ผลดังกล่าวจึงไม่สามารถใช้เปรียบเทียบความคุ้มค่าระหว่างงานที่ทบทวนได้โดยตรง
+
+\textbf{ปัญหาที่สาม ประโยชน์ของฟีเจอร์เชิงความถี่ขึ้นกับวิธีนำเสนอและเงื่อนไขการทดลอง}
+WaveDIF รายงานว่าการนำขั้นกรองความถี่ด้วย DFT ออกจากกระบวนการที่ใช้พลังงานของย่าน Haar Wavelet
+ทำให้ความแม่นยำบน FaceForensics++ ลดจากร้อยละ 94.93 เป็น 80.41 (ลดลง 14.52 จุดร้อยละ)
+และบน Celeb-DF v2 ลดจากร้อยละ 92.03 เป็น 80.49 (ลดลง 11.54 จุดร้อยละ) (ตารางที่ 3 ใน~\cite{dutta2025wavedif})
+ขณะที่ Balafrej และ Dahmane ไม่พบการเพิ่มประสิทธิภาพจากการรวมค่าสัมประสิทธิ์ DCT ขนาดบล็อก 8$\times$8
+กับข้อมูลเชิงพื้นที่ในโครงข่ายที่ศึกษา~\cite{balafrej2024enhancing}
+ผลทั้งสองได้จากวิธีการและเงื่อนไขที่แตกต่างกัน จึงยังระบุไม่ได้ว่าการรวม LBP กับ DCT ในบริเวณใบหน้า
+จะช่วยการตรวจจับข้ามชุดข้อมูลภายใต้โปรโตคอลของโครงงานนี้หรือไม่
+นอกจากนี้ WaveDIF ใช้ภาพทั้งเฟรม~\cite{dutta2025wavedif} ขณะที่งานที่ใช้ฟีเจอร์แยกตามบริเวณรายงานว่าบริเวณปากและตา
+มีความสำคัญสูงภายใต้วิธีและข้อมูลของงานดังกล่าว~\cite{wang2022ffrfd,chen2022defakehoppp}
+โครงงานนี้จึงออกแบบการทดลองเพื่อแยกผลของบริเวณใบหน้าและชนิดของฟีเจอร์ แทนการตั้งสมมติฐานว่าฟีเจอร์เชิงความถี่จะช่วยเสมอ
+
+%-----------------------------------------------%
+% 3. Literature Review
+%-----------------------------------------------%
+
+\section{ทฤษฎีและผลงานวิจัยที่เกี่ยวข้อง (Literature Review)}
+
+\subsection{ทฤษฎีที่เกี่ยวข้อง (Theoretical Background)}
+
+\subsubsection*{1. การแยกบริเวณใบหน้า (Facial Region Extraction)}
+
+การแยกบริเวณใบหน้าใช้ตำแหน่งจุดสำคัญบนใบหน้า (Facial Landmarks) เพื่อกำหนดกรอบของบริเวณที่สนใจ
+ให้ $\mathcal{L}_r=\{(x_k,y_k)\}$ เป็นเซตของจุดสำคัญในบริเวณ $r$ เช่น ตา จมูก หรือปาก
+และ $\delta$ เป็นระยะขอบที่เพิ่มรอบบริเวณ กรอบของบริเวณ $r$ นิยามดังสมการที่~\ref{eq:roi}
+
+\begin{equation}
+\label{eq:roi}
+B_r=\Big[\min_{k} x_k-\delta,\ \max_{k} x_k+\delta\Big]\times\Big[\min_{k} y_k-\delta,\ \max_{k} y_k+\delta\Big],
+\quad (x_k,y_k)\in\mathcal{L}_r
+\end{equation}
+
+FFR\_FD พบว่าบริเวณปากมีความสำคัญสูงสุด (หัวข้อที่ 5.5 ใน~\cite{wang2022ffrfd})
+DefakeHop พบว่าบริเวณปากให้ค่า AUC สูงสุดบน Celeb-DF v2 และการรวมหลายบริเวณเพิ่มค่า AUC ได้สูงสุดประมาณร้อยละ 5 (ตารางที่ 1 ใน~\cite{chen2021defakehop})
+และ DefakeHop++ พบว่าจุดสำคัญบริเวณตามีความสามารถในการแยกแยะสูงสุด รองลงมาคือปาก (รูปที่ 6 ใน~\cite{chen2022defakehoppp})
+ผลเหล่านี้เป็นผลภายใต้ตัวอธิบายและชุดข้อมูลของแต่ละงาน ซึ่งแตกต่างจาก LBP และ DCT ที่โครงงานนี้ใช้
+
+\subsubsection*{2. Local Binary Pattern (LBP)}
+
+LBP เป็นตัวอธิบายพื้นผิวที่เปรียบเทียบค่าความสว่างของพิกเซลศูนย์กลาง $g_c$
+กับพิกเซลข้างเคียง $P$ จุดบนวงกลมรัศมี $R$~\cite{ojala2002lbp} ดังสมการที่~\ref{eq:lbp}
+
+\begin{equation}
+\label{eq:lbp}
+LBP_{P,R}(x_c,y_c)=\sum_{p=0}^{P-1} s(g_p-g_c)\,2^{p},
+\qquad
+s(z)=
+\begin{cases}
+1, & z \ge 0 \\
+0, & z < 0
+\end{cases}
+\end{equation}
+
+ฟีเจอร์ที่ใช้จำแนกคือฮิสโทแกรมของค่า LBP ภายในบริเวณ $B_r$ ดังสมการที่~\ref{eq:lbphist}
+โดยที่ $\mathbf{1}[\cdot]$ คือฟังก์ชันบ่งชี้ และ $K$ คือจำนวนช่องของฮิสโทแกรม
+
+\begin{equation}
+\label{eq:lbphist}
+h_r(k)=\frac{1}{|B_r|}\sum_{(x,y)\in B_r}\mathbf{1}\big[LBP_{P,R}(x,y)=k\big],
+\qquad k=0,\dots,K-1
+\end{equation}
+
+Yasir และ Kim รายงานว่า LBP เพียงอย่างเดียวให้ความแม่นยำประมาณร้อยละ 71 บน FaceForensics++
+และเพิ่มขึ้นเป็นร้อยละ 88.56 เมื่อรวมกับ KAZE (ตารางที่ 2 ใน~\cite{yasir2025lightweight})
+ผลนี้แสดงว่าฟีเจอร์พื้นผิวเพียงชนิดเดียวอาจไม่เพียงพอ
+
+\subsubsection*{3. Discrete Cosine Transform (DCT)}
+
+DCT แปลงภาพจากโดเมนเชิงพื้นที่ไปเป็นโดเมนความถี่~\cite{ahmed1974dct}
+สำหรับบล็อกภาพขนาด $N\times N$ ค่าสัมประสิทธิ์ที่ความถี่ $(u,v)$ คำนวณได้ดังสมการที่~\ref{eq:dct}
+
+\begin{equation}
+\label{eq:dct}
+F(u,v)=\alpha(u)\alpha(v)\sum_{x=0}^{N-1}\sum_{y=0}^{N-1}
+f(x,y)\cos\!\left[\frac{(2x+1)u\pi}{2N}\right]
+\cos\!\left[\frac{(2y+1)v\pi}{2N}\right]
+\end{equation}
+
+โดยที่ $\alpha(0)=\sqrt{1/N}$ และ $\alpha(k)=\sqrt{2/N}$ สำหรับ $k>0$
+ค่าสัมประสิทธิ์ความถี่ต่ำอยู่ใกล้ตำแหน่ง $(0,0)$ และความถี่สูงอยู่ห่างออกไป
+ประโยชน์ของฟีเจอร์เชิงความถี่ในงานที่ศึกษาขึ้นกับวิธีนำเสนอและเงื่อนไขการทดลอง ดังที่อธิบายในหัวข้อที่ 2.2
+
+\subsubsection*{4. การรวมฟีเจอร์ (Feature Fusion)}
+
+ฟีเจอร์ของแต่ละบริเวณได้จากการต่อฮิสโทแกรม LBP กับค่าสัมประสิทธิ์ DCT ที่เลือก
+และเวกเตอร์ฟีเจอร์ของภาพได้จากการต่อฟีเจอร์ของทุกบริเวณ ดังสมการที่~\ref{eq:fusion}
+โดยที่ $\mathbf{c}_r$ คือเวกเตอร์ค่าสัมประสิทธิ์ DCT ของบริเวณ $r$ และ $\mathcal{R}$ คือเซตของบริเวณที่ใช้
+
+\begin{equation}
+\label{eq:fusion}
+\mathbf{z}=\big[\,\mathbf{h}_{r}\ \|\ \mathbf{c}_{r}\,\big]_{r\in\mathcal{R}}
+\end{equation}
+
+\subsubsection*{5. XGBoost (Extreme Gradient Boosting)}
+
+XGBoost สร้างแบบจำลองจากผลรวมของต้นไม้ถดถอย $K$ ต้น~\cite{chen2016xgboost} ดังสมการที่~\ref{eq:xgb_pred}
+
+\begin{equation}
+\label{eq:xgb_pred}
+\hat{y}_i=\sum_{k=1}^{K} f_k(\mathbf{z}_i), \qquad f_k \in \mathcal{F}
+\end{equation}
+
+โดยที่ $\mathcal{F}$ คือปริภูมิของต้นไม้ถดถอย แบบจำลองฝึกโดยลดค่าฟังก์ชันวัตถุประสงค์
+ซึ่งประกอบด้วยฟังก์ชันความสูญเสียและพจน์ควบคุมความซับซ้อน ดังสมการที่~\ref{eq:xgb}
+
+\begin{equation}
+\label{eq:xgb}
+\mathcal{L}(\phi)=\sum_{i} l(\hat{y}_i,y_i) + \sum_{k}\Omega(f_k),
+\qquad
+\Omega(f)=\gamma T + \frac{1}{2}\lambda\|\mathbf{w}\|^{2}
+\end{equation}
+
+โดยที่ $l$ คือฟังก์ชันความสูญเสียที่หาอนุพันธ์อันดับสองได้ เช่น Logistic Loss
+$T$ คือจำนวนใบของต้นไม้ $\mathbf{w}$ คือค่าน้ำหนักของใบ และ $\gamma,\lambda$ คือพารามิเตอร์ควบคุม
+XGBoost ประมาณฟังก์ชันวัตถุประสงค์ในรอบที่ $t$ ด้วยอนุกรมเทย์เลอร์อันดับสอง ดังสมการที่~\ref{eq:xgb_taylor}
+
+\begin{equation}
+\label{eq:xgb_taylor}
+\mathcal{L}^{(t)} \approx \sum_{i=1}^{n}
+\left[l\!\left(y_i,\hat{y}_i^{(t-1)}\right) + g_i f_t(\mathbf{z}_i)
++ \frac{1}{2} h_i f_t(\mathbf{z}_i)^{2}\right] + \Omega(f_t)
+\end{equation}
+
+โดยที่ $g_i$ และ $h_i$ คืออนุพันธ์อันดับหนึ่งและอันดับสองของ $l$ เทียบกับ $\hat{y}_i^{(t-1)}$
+เมื่อกำหนดโครงสร้างต้นไม้ที่แบ่งตัวอย่างออกเป็นเซตของใบ $I_j$ ค่าน้ำหนักที่เหมาะสมของแต่ละใบ
+และค่าฟังก์ชันวัตถุประสงค์ต่ำสุดคำนวณได้ดังสมการที่~\ref{eq:xgb_weight} และ~\ref{eq:xgb_score}
+
+\begin{equation}
+\label{eq:xgb_weight}
+w_j^{*} = -\frac{\sum_{i \in I_j} g_i}{\sum_{i \in I_j} h_i + \lambda}
+\end{equation}
+
+\begin{equation}
+\label{eq:xgb_score}
+\tilde{\mathcal{L}}^{(t)} = -\frac{1}{2}\sum_{j=1}^{T}
+\frac{\left(\sum_{i \in I_j} g_i\right)^{2}}{\sum_{i \in I_j} h_i + \lambda}
++ \gamma T
+\end{equation}
+
+การเลือกจุดแบ่งของแต่ละโหนดใช้ค่า Gain ของการแบ่งเป็นฝั่งซ้าย $L$ และฝั่งขวา $R$ ดังสมการที่~\ref{eq:xgb_gain}
+โดยที่ $G$ และ $H$ คือผลรวมของ $g_i$ และ $h_i$ ในแต่ละฝั่ง
+
+\begin{equation}
+\label{eq:xgb_gain}
+Gain=\frac{1}{2}\left[\frac{G_L^{2}}{H_L+\lambda}
++\frac{G_R^{2}}{H_R+\lambda}
+-\frac{(G_L+G_R)^{2}}{H_L+H_R+\lambda}\right]-\gamma
+\end{equation}
+
+สำหรับการจำแนกสองคลาสด้วย Logistic Loss ผลรวม $\hat{y}_i$ ในสมการที่~\ref{eq:xgb_pred} เป็นคะแนนในรูป log-odds
+และแปลงเป็นความน่าจะเป็นของการเป็นภาพปลอมด้วยฟังก์ชันซิกมอยด์ ดังสมการที่~\ref{eq:xgb_prob}
+คะแนนระดับวิดีโอคำนวณจากค่าเฉลี่ยความน่าจะเป็นของเฟรมที่เลือก $\mathcal{T}_v$ ในวิดีโอ $v$
+
+\begin{equation}
+\label{eq:xgb_prob}
+p_i=\sigma(\hat{y}_i)=\frac{1}{1+e^{-\hat{y}_i}},
+\qquad
+S_v=\frac{1}{|\mathcal{T}_v|}\sum_{i\in\mathcal{T}_v}p_i
+\end{equation}
+
+นอกจากนี้ XGBoost ใช้การหดค่า (Shrinkage) ด้วยอัตราการเรียนรู้ $\eta$
+และการสุ่มเลือกฟีเจอร์ (Column Subsampling) เพื่อลดการเรียนรู้เกิน~\cite{chen2016xgboost}
+ตัวจำแนกแบบต้นไม้ที่ใช้ Boosting ถูกใช้ในงานที่เกี่ยวข้อง ได้แก่ XGBoost ใน~\cite{yasir2025lightweight,chen2021defakehop}
+และ LightGBM ใน~\cite{chen2022defakehoppp} งานนี้เลือกใช้เนื่องจากเหมาะกับเวกเตอร์ฟีเจอร์ที่มีมิติไม่สูง
+และทำนายบน CPU ได้ด้วยต้นทุนต่ำ มิได้เลือกเนื่องจากความใหม่ของอัลกอริทึม
+
+\subsubsection*{6. โครงข่ายประสาทเทียมแบบคอนโวลูชันขนาดเล็ก (Lightweight CNN)}
+
+โครงข่ายตระกูล MobileNet ลดต้นทุนการคำนวณด้วย Depthwise Separable Convolution~\cite{howard2017mobilenets,howard2019mobilenetv3}
+สำหรับแผนที่ฟีเจอร์ขนาด $D_F\times D_F$ ที่มีช่องสัญญาณขาเข้า $M$ ช่อง ช่องสัญญาณขาออก $N$ ช่อง และเคอร์เนลขนาด $D_K\times D_K$
+ต้นทุนของคอนโวลูชันมาตรฐานและแบบ Depthwise Separable เป็นไปตามสมการที่~\ref{eq:conv} และ~\ref{eq:dwconv}
+
+\begin{equation}
+\label{eq:conv}
+C_{\text{std}}=D_K^{2}\cdot M\cdot N\cdot D_F^{2}
+\end{equation}
+
+\begin{equation}
+\label{eq:dwconv}
+C_{\text{dw}}=D_K^{2}\cdot M\cdot D_F^{2}+M\cdot N\cdot D_F^{2},
+\qquad
+\frac{C_{\text{dw}}}{C_{\text{std}}}=\frac{1}{N}+\frac{1}{D_K^{2}}
+\end{equation}
+
+งานนี้เลือก MobileNetV3Small เป็นตัวเปรียบเทียบ เนื่องจากเป็นโครงข่ายขนาดเล็กที่มีงานประเมินข้ามชุดข้อมูลเกี่ยวข้องโดยตรง~\cite{perelli2026robust}
+ในงานดังกล่าว รุ่น Simple มี 0.94 ล้านพารามิเตอร์และ 109.80 MFLOPs ต่อเฟรม และรุ่น Multi-Head มี 0.98 ล้านพารามิเตอร์และ 109.87 MFLOPs (ตารางที่ 7)
+อย่างไรก็ตาม ผลในตารางที่ 10 ของงานดังกล่าวเป็นค่า AUC ระดับเฟรมของรุ่น Multi-Head จึงใช้เป็นหลักฐานประกอบการเลือกตัวเปรียบเทียบเท่านั้น
+โครงงานนี้จะฝึกและประเมิน MobileNetV3Small ใหม่ภายใต้ข้อมูล การรวมคะแนนระดับวิดีโอ และสภาพแวดล้อม CPU ของโครงงาน
+พร้อมรายงานขนาดของแบบจำลองจากการใช้งานจริง
+
+\subsubsection*{7. ตัววัดผล (Evaluation Metrics)}
+
+\textbf{AUC} คือพื้นที่ใต้กราฟ ROC ซึ่งเทียบเท่ากับความน่าจะเป็นที่ตัวอย่างปลอมได้คะแนนสูงกว่าตัวอย่างจริง
+สำหรับตัวอย่างปลอม $n_{+}$ ตัวและตัวอย่างจริง $n_{-}$ ตัว ที่มีคะแนน $s_i$ และ $s_j$ ตามลำดับ คำนวณได้ดังสมการที่~\ref{eq:auc}
+
+\begin{equation}
+\label{eq:auc}
+AUC=\frac{1}{n_{+}n_{-}}\sum_{i=1}^{n_{+}}\sum_{j=1}^{n_{-}}
+\Big(\mathbf{1}[s_i>s_j]+\frac{1}{2}\,\mathbf{1}[s_i=s_j]\Big)
+\end{equation}
+
+AUC ไม่ขึ้นกับค่าเกณฑ์การตัดสิน จึงเหมาะกับการทดสอบข้ามชุดข้อมูลซึ่งเกณฑ์ที่เหมาะสมมักเปลี่ยนไป
+และเป็นตัววัดที่งานใกล้เคียงใช้รายงานผลข้ามชุดข้อมูล~\cite{wang2022ffrfd,chen2022defakehoppp,perelli2026robust}
+
+\textbf{เวลาแฝงในการทำนาย} วัดจากเวลาที่ใช้ต่อหนึ่งตัวอย่าง $t_1,\dots,t_m$ จากการทำซ้ำ $m$ ครั้ง
+และรายงานด้วยค่ามัธยฐานและเปอร์เซ็นไทล์ที่ 95 ดังสมการที่~\ref{eq:latency}
+โดยที่ $t_{(k)}$ คือค่าลำดับที่ $k$ เมื่อเรียงจากน้อยไปมาก
+
+\begin{equation}
+\label{eq:latency}
+\text{P95}=t_{(\lceil 0.95\,m\rceil)}
+\end{equation}
+
+\subsection{การสังเคราะห์งานวิจัย (Literature Synthesis)}
+\label{sec:synthesis}
+
+หัวข้อนี้สังเคราะห์งานวิจัยหลัก 6 ฉบับที่เผยแพร่ในช่วงปี ค.ศ.~2024--2026
+โดยเลือกตามเกณฑ์ 4 ข้อ ได้แก่ (1) เผยแพร่แล้ว (2) เป็นตัวตรวจจับขนาดเล็ก
+(3) ทดสอบบนชุดข้อมูลวิดีโอสลับใบหน้า FaceForensics++ หรือ Celeb-DF และ (4) รายงานต้นทุนการคำนวณ
+นอกจากนี้ได้พิจารณางานพื้นฐาน 3 ฉบับที่เผยแพร่ก่อนช่วงดังกล่าวแต่มีแนวทางใกล้เคียงกับโครงงานนี้มากที่สุด
+เพื่อตรวจสอบว่าประเด็นที่โครงงานนี้ศึกษาได้รับการแก้ไขแล้วหรือไม่
+
+\begin{table}[H]
+\centering
+\caption{ข้อมูลบรรณานุกรมของงานวิจัยที่สังเคราะห์}
+\label{tab:biblio}
+\begin{adjustbox}{width=\textwidth}
+\footnotesize
+\begin{tabular}{|>{\centering\arraybackslash}p{0.8cm}|p{9.0cm}|p{1.6cm}|p{3.6cm}|}
+\hline
+\textbf{รหัส} & \textbf{ชื่องานวิจัย} & \textbf{กลุ่ม} & \textbf{แหล่งเผยแพร่} \\
+\hline
+P1 & Lightweight Deepfake Detection Based on Multi-Feature Fusion~\cite{yasir2025lightweight} & A & Applied Sciences, 2025 \\
+\hline
+P2 & WaveDIF: Wavelet Sub-band based Deepfake Identification in Frequency Domain~\cite{dutta2025wavedif} & A & CVPR Workshops, 2025 \\
+\hline
+P3 & Single-layer KAN for Deepfake Classification~\cite{jabbar2025kan} & B & PLOS ONE, 2025 \\
+\hline
+P4 & LightFakeDetect: A Lightweight Model Focusing on Facial Regions~\cite{almuhaideb2025lightfakedetect} & C & Mathematics, 2025 \\
+\hline
+P5 & Robust Deepfake Detection in Compressed Videos with Scalable Network Strategies~\cite{perelli2026robust} & C & Expert Systems with Applications, 2026 \\
+\hline
+P6 & Enhancing Practicality and Efficiency of Deepfake Detection~\cite{balafrej2024enhancing} & C & Scientific Reports, 2024 \\
+\hline
+B1 & FFR\_FD: Feature Point Defects~\cite{wang2022ffrfd} & พื้นฐาน & Information Sciences, 2022 \\
+\hline
+B2 & DefakeHop~\cite{chen2021defakehop} & พื้นฐาน & arXiv, 2021 \\
+\hline
+B3 & DefakeHop++~\cite{chen2022defakehoppp} & พื้นฐาน & APSIPA Trans. Signal Inf. Process., 2022 \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\noindent งานวิจัยหลักแบ่งได้เป็น 3 กลุ่ม กลุ่ม A ใช้ฟีเจอร์ที่ออกแบบด้วยมือหรือฟีเจอร์เชิงความถี่ร่วมกับตัวจำแนกแบบตื้น
+กลุ่ม B ใช้โครงข่ายแบบตื้นกับข้อมูลพิกเซลโดยตรง และกลุ่ม C ใช้ CNN ขนาดเล็ก
+
+\begin{table}[H]
+\centering
+\caption{ตารางสังเคราะห์และเปรียบเทียบงานวิจัยหลัก}
+\label{tab:synthesis_matrix}
+\begin{adjustbox}{width=\textwidth}
+\footnotesize
+\begin{tabular}{|>{\centering\arraybackslash}p{0.6cm}|p{2.5cm}|p{2.9cm}|p{2.2cm}|p{1.8cm}|p{2.8cm}|p{3.0cm}|}
+\hline
+\textbf{รหัส} & \textbf{ปัญหาหลัก} & \textbf{วิธีการ} & \textbf{ชุดข้อมูล} & \textbf{ตัววัด} & \textbf{ผลลัพธ์หลัก} & \textbf{ขอบเขตหลักฐาน / สิ่งที่ยังไม่ตอบโจทย์ของโครงงานนี้} \\
+\hline
+P1 & Deep learning ฝึกยากและใช้ทรัพยากรสูง &
+LBP, HOG, KAZE จากภาพ 28$\times$28 + ET/RF/SVC/XGBoost &
+FaceForensics++ (DeepFakes), Celeb-DF v2 &
+Accuracy, เวลา &
+FF++ 92.12\%; Celeb-DF v2 78\% (ตารางที่ 2--3) &
+ไม่ทดสอบข้ามชุดข้อมูล; ไม่รายงานต้นทุนการสกัดฟีเจอร์บน CPU \\
+\hline
+P2 & CNN บนภาพความถี่ยังมีต้นทุนสูง &
+DFT กรองความถี่สูง + Haar DWT $\rightarrow$ พลังงาน 4 ย่านความถี่ + Linear/Logistic Regression &
+FaceForensics++, Celeb-DF v2 &
+Accuracy, Precision, Recall, F1 &
+FF++ 94.93\%; Celeb-DF v2 92.03\% (ตารางที่ 1--2) &
+ใช้ทั้งเฟรม; ไม่ระบุทิศทางการทดสอบข้ามชุด; รายงานเพียงความซับซ้อน Big-O \\
+\hline
+P3 & CNN ใช้ทรัพยากรสูงเกินสำหรับอุปกรณ์ขนาดเล็ก &
+KAN ชั้นเดียว 200 โหนด บนพิกเซลระดับเทา &
+FaceForensics++, Celeb-DF (แยกชุด) &
+Accuracy, FLOPs, หน่วยความจำ &
+FF++ 95.01\%; Celeb-DF 88.32\%; 13.11M params &
+ไม่ระบุการแยกวิดีโอระหว่างชุดฝึกและทดสอบชัดเจน; เวลา CPU ได้จากการประมาณ; ไม่ทดสอบข้ามชุด \\
+\hline
+P4 & โมเดลเดิม (EfficientNet-B5 + GRU) หนักเกิน &
+MobileNet v1 + CBAM + GRU &
+Celeb-DF v2, DFDC (แยกชุด) &
+Balanced Acc., AUC, F1 &
+Celeb-DF v2 AUC 99.8\%; 22.8M params (ตารางที่ 2) &
+ไม่ทดสอบข้ามชุด; 0.8--7 s ต่อเฟรมบน A100 \\
+\hline
+P5 & การบีบอัดวิดีโอลดประสิทธิภาพตัวตรวจจับ &
+MobileNetV3 + Multi-Head/Multi-Branch + การจำลองการบีบอัด &
+FaceForensics++, Celeb-DF v2 &
+AUC, params, MFLOPs &
+FF++ $\rightarrow$ Celeb-DF v2 AUC ระดับเฟรม 59.39\% (MobileNetV3Small--MH) (ตารางที่ 10) &
+ไม่วัดเวลาทำนาย; ไม่เทียบกับวิธีที่ไม่ใช้ deep learning \\
+\hline
+P6 & การนำตัวตรวจจับไปใช้งานจริงบนอุปกรณ์ปลายทาง &
+CNN แบบ steganalysis + การตรวจหาใบหน้าหลายระดับ + การหยุดก่อนด้วย t-test &
+Celeb-DF v2, DFDC &
+Accuracy, AUC, params &
+Celeb-DF v2 AUC 0.9913; DFDC AUC 0.8811 &
+ขอบเขตข้อมูลเป็น DFDC และ Celeb-DF v2 ไม่ครอบคลุม FF++; ไม่รายงานเวลาบน CPU \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsubsection*{เหตุผลในการเลือกวิธีการของผู้วิจัยแต่ละงาน}
+
+ตารางที่~\ref{tab:rationale} สรุปปัญหาที่ผู้วิจัยแต่ละงานพบ และเหตุผลที่นำไปสู่การเลือกวิธีการ
+
+\begin{table}[H]
+\centering
+\caption{ปัญหาและเหตุผลในการเลือกวิธีการของงานวิจัยหลักและงานพื้นฐาน}
+\label{tab:rationale}
+\begin{adjustbox}{width=\textwidth}
+\footnotesize
+\begin{tabular}{|>{\centering\arraybackslash}p{0.8cm}|p{5.0cm}|p{9.6cm}|}
+\hline
+\textbf{รหัส} & \textbf{ปัญหาที่ผู้วิจัยพบ} & \textbf{เหตุผลในการเลือกวิธีการ} \\
+\hline
+P1 & Deep learning ต้องใช้ทรัพยากรสูงและตีความยาก &
+ฟีเจอร์ที่ออกแบบด้วยมือร่วมกับ ML ตีความได้และใช้ได้กับข้อมูลน้อย โดย LBP จับรูปแบบพื้นผิว และ KAZE ทนต่อสัญญาณรบกวน (หัวข้อที่ 1) \\
+\hline
+P2 & การป้อนภาพความถี่เข้า CNN ยังมีต้นทุนสูง &
+การปลอมทำให้การกระจายพลังงานในย่านความถี่ผิดปกติ จึงใช้เพียงค่าพลังงานของแต่ละย่านเป็นฟีเจอร์ และใช้ Regression ที่ตีความได้ (หัวข้อที่ 1, 3) \\
+\hline
+P3 & CNN ไม่เหมาะกับโทรศัพท์และอุปกรณ์ IoT &
+ใช้ KAN ชั้นเดียวเพื่อให้จำนวนพารามิเตอร์และต้นทุนการคำนวณต่ำ \\
+\hline
+P4 & โมเดลต้นแบบที่ใช้ EfficientNet-B5 ร่วมกับ GRU มีขนาดใหญ่ &
+ใช้ MobileNet เพื่อลดขนาด CBAM เพื่อเน้นบริเวณสำคัญบนใบหน้า และ GRU เพื่อจับความไม่ต่อเนื่องข้ามเฟรม (หัวข้อที่ 3.1) \\
+\hline
+P5 & วิดีโอบนสื่อสังคมถูกบีบอัดซ้ำ ทำให้ตัวตรวจจับทำงานแย่ลง &
+ใช้แกนขนาดเล็กร่วมกับโครงสร้างหลายหัวและการจำลองการบีบอัดระหว่างฝึก เพื่อให้ทนต่อระดับการบีบอัดที่ต่างกัน \\
+\hline
+P6 & ตัวตรวจจับต้องทำงานได้จริงบนอุปกรณ์ปลายทาง &
+ร่องรอยการปลอมมีลักษณะคล้ายสัญญาณแฝงขนาดเล็ก จึงนำโครงข่าย steganalysis ซึ่งออกแบบมาเพื่อตรวจหาสัญญาณแฝงมาใช้ และลดการคำนวณด้วยการตรวจหาใบหน้าหลายระดับและการหยุดก่อน \\
+\hline
+B1 & --- &
+ใบหน้าปลอมมีจุดเด่นน้อยกว่าใบหน้าจริงในบริเวณที่มีรายละเอียด จึงสร้างฟีเจอร์จากจุดเด่นแยกตามบริเวณ (หัวข้อที่ 3) \\
+\hline
+B3 & โครงข่ายเชิงลึกมีขนาดใหญ่และฝึกยาก &
+เรียนรู้ฟีเจอร์โดยไม่ใช้การแพร่ย้อนกลับ และคัดเลือกฟีเจอร์ด้วยป้ายกำกับ เพื่อให้แบบจำลองมีขนาดเล็ก \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\subsubsection*{รายละเอียดของงานวิจัยหลัก}
+
+\begin{enumerate}
+
+\item[P1] Yasir และ Kim~\cite{yasir2025lightweight} เลือกเฟรมหลักทุก 0.5 วินาที แปลงเป็นภาพระดับเทาขนาด 28$\times$28
+แล้วสกัดฟีเจอร์ LBP, HOG และ KAZE ก่อนต่อเวกเตอร์และจำแนกด้วย Extra Trees, Random Forest, SVC และ XGBoost (หัวข้อที่ 3)
+บน FaceForensics++ วิธี HOG+KAZE ร่วมกับ SVC ได้ความแม่นยำร้อยละ 92.12 และ LBP+KAZE ร่วมกับ XGBoost ได้ร้อยละ 88.56 (ตารางที่ 2)
+บน Celeb-DF v2 ได้ร้อยละ 78 และ 75 ตามลำดับ (ตารางที่ 3) เวลาทำนายบน CPU ของวิธีที่เสนอเท่ากับ 56--67 มิลลิวินาที (ตารางที่ 4)
+ข้อสังเกตคือบทคัดย่อรายงานความแม่นยำบน Celeb-DF v2 ร้อยละ 96 ซึ่งไม่ตรงกับตารางที่ 3 และบทสรุป
+ผู้วิจัยใช้ GPU รุ่น RTX 3090 ในการสกัดฟีเจอร์และพัฒนาโมเดล (หัวข้อที่ 4.1)
+เวลาบน CPU ที่รายงานจึงครอบคลุมเฉพาะขั้นจำแนก ไม่รวมการสกัดฟีเจอร์ และงานนี้ไม่ได้ทดสอบข้ามชุดข้อมูล
+
+\item[P2] Dutta และคณะ~\cite{dutta2025wavedif} แปลงทุกเฟรมเป็นภาพระดับเทาขนาด 224$\times$224
+ใช้ DFT กรองความถี่สูงออกแล้วแปลงกลับ เฉลี่ยทุกเฟรมเป็นภาพตัวแทนของวิดีโอ
+แยกด้วย Haar Wavelet ระดับเดียวเป็น 4 ย่าน (LL, LH, HL, HH) และใช้ค่าพลังงานของแต่ละย่านเป็นฟีเจอร์
+จากนั้นใช้ Linear Regression หาขอบเขตการตัดสิน และ Logistic Regression หาค่าเกณฑ์ (หัวข้อที่ 3)
+ได้ความแม่นยำร้อยละ 94.93 บน FaceForensics++ และ 92.03 บน Celeb-DF v2 (ตารางที่ 1--2)
+การตัดขั้นกรองความถี่ออกทำให้ความแม่นยำลดลงเหลือร้อยละ 80.41 บน FaceForensics++ และ 80.49 บน Celeb-DF v2 (ตารางที่ 3)
+ข้อจำกัดคือ ใช้ภาพทั้งเฟรมโดยไม่ระบุการตัดใบหน้า ไม่ระบุทิศทางของการทดสอบข้ามชุดข้อมูล
+และรายงานต้นทุนเป็นความซับซ้อน Big-O โดยไม่มีการวัดเวลา
+
+\item[P3] Jabbar และคณะ~\cite{jabbar2025kan} ใช้ Kolmogorov-Arnold Network ชั้นเดียว 200 โหนด
+รับค่าพิกเซลระดับเทาโดยตรง ได้ความแม่นยำร้อยละ 95.01 บน FaceForensics++ และ 88.32 บน Celeb-DF
+แบบจำลองมี 13.11 ล้านพารามิเตอร์ 26.21 MFLOPs และใช้หน่วยความจำ 52.4 MB
+ข้อจำกัดคือ เวลา 262.16 มิลลิวินาทีบน CPU รุ่น Tegra K1 ได้จากการประมาณด้วยเครื่องมือ ไม่ได้วัดบนอุปกรณ์จริง
+การแบ่งข้อมูลอธิบายในระดับเฟรมแบบ Stratified โดยไม่ระบุการแยกวิดีโอหรือตัวตนระหว่างชุดฝึกและทดสอบชัดเจน
+จึงประเมินความเสี่ยงของการรั่วไหลของข้อมูลได้ไม่ครบ และค่าหน่วยความจำ 52.4 MB ที่รายงานไม่ใช่การวัดหน่วยความจำสูงสุดของกระบวนการ
+และไม่ได้ทดสอบข้ามชุดข้อมูล
+
+\item[P4] AlMuhaideb และคณะ~\cite{almuhaideb2025lightfakedetect} ตัดใบหน้าด้วย MTCNN แล้วสกัดฟีเจอร์ด้วย MobileNet v1
+ตามด้วย CBAM และ GRU เพื่อรวมข้อมูลข้ามเฟรม (หัวข้อที่ 3) ได้ค่า AUC ร้อยละ 99.8 บน Celeb-DF v2
+และ Balanced Accuracy ร้อยละ 82.9 บน DFDC (ตารางที่ 2) โดยฝึกและทดสอบแยกตามชุดข้อมูล
+แบบจำลองมี 22.8 ล้านพารามิเตอร์ และใช้เวลา 0.8--7 วินาทีต่อเฟรมบน GPU รุ่น A100 (ตารางที่ 1)
+ซึ่งผู้วิจัยระบุว่ายังไม่ถึงระดับเวลาจริง
+
+\item[P5] Perelli และคณะ~\cite{perelli2026robust} ใช้ MobileNetV3Small และ MobileNetV3Large ร่วมกับโครงสร้างหลายหัวและหลายกิ่ง
+และฝึกร่วมกับการจำลองการบีบอัดวิดีโอแบบ MPEG สุ่ม 100 เฟรมต่อวิดีโอ ทดลองซ้ำ 5 ครั้ง และทดสอบนัยสำคัญด้วย Wilcoxon Signed-Rank Test
+MobileNetV3Small รุ่น Simple มี 0.94 ล้านพารามิเตอร์และ 109.80 MFLOPs และรุ่น Multi-Head มี 0.98 ล้านพารามิเตอร์ (ตารางที่ 7)
+เมื่อฝึกด้วย FaceForensics++ และทดสอบด้วย Celeb-DF v2 โดยไม่ปรับกับชุดข้อมูลปลายทาง MobileNetV3Small--MH ได้ค่า AUC ระดับเฟรมร้อยละ 59.39
+เทียบกับ EfficientNetV2B0--MH ร้อยละ 61.52 และ Xception--MH ร้อยละ 57.78 (ตารางที่ 10)
+ผู้วิจัยสรุปว่าการรับมือกับการบีบอัดไม่ได้ชดเชยความแตกต่างระหว่างชุดข้อมูล
+ข้อจำกัดคือ รายงานเพียงจำนวนพารามิเตอร์และ MFLOPs โดยไม่วัดเวลาการทำนาย และไม่ได้เปรียบเทียบกับวิธีที่ไม่ใช้ deep learning
+
+\item[P6] Balafrej และ Dahmane~\cite{balafrej2024enhancing} ปรับโครงข่าย steganalysis ให้มีขนาดเล็กเพื่อใช้บนอุปกรณ์ปลายทาง
+ลดการคำนวณด้วยการตรวจหาใบหน้าแบบหลายระดับ และหยุดประมวลผลเฟรมเมื่อผลการทดสอบ t-test มีความเชื่อมั่นเพียงพอ
+ได้ความแม่นยำร้อยละ 95.95 และค่า AUC 0.9913 บน Celeb-DF v2 และค่า AUC 0.8811 บน DFDC
+และทดสอบข้ามชุดข้อมูลระหว่าง DFDC กับ Celeb-DF (ตารางที่ 5)
+ผู้วิจัยทดลองเพิ่มค่าสัมประสิทธิ์ DCT ขนาดบล็อก 8$\times$8 ร่วมกับภาพ YCbCr แต่ไม่พบการเพิ่มของประสิทธิภาพ
+ขอบเขตข้อมูลของงานนี้คือ DFDC และ Celeb-DF v2 และรายงานต้นทุนเป็นจำนวนพารามิเตอร์ (ตารางที่ 4) โดยไม่รายงานเวลาบน CPU
+
+\end{enumerate}
+
+\subsubsection*{รายละเอียดของงานพื้นฐาน}
+
+\begin{enumerate}
+
+\item[B1] Wang และคณะ~\cite{wang2022ffrfd} แบ่งใบหน้าเป็น 8 บริเวณด้วย Dlib เฉลี่ยตัวอธิบายของจุดเด่นในแต่ละบริเวณ
+แล้วจำแนกด้วย Random Forest การสกัดฟีเจอร์และการฝึกดำเนินการบน CPU รุ่น i7-9700K แต่การตัดใบหน้าใช้ GPU รุ่น RTX 2080 Ti
+เมื่อฝึกด้วย FaceForensics++ (เฉพาะ DeepFakes) และทดสอบด้วย Celeb-DF v2 ได้ค่า AUC ระดับเฟรมร้อยละ 70.56
+สูงกว่า Xception-c23 (ร้อยละ 65.30) (หัวข้อที่ 5.4) แต่ CNN ที่ใช้เปรียบเทียบในตารางที่ 6 ฝึกด้วย DeepfakeTIMIT
+
+\item[B2] Chen และคณะ~\cite{chen2021defakehop} สกัดฟีเจอร์จากบริเวณตาและปากด้วย PixelHop++
+โดยไม่ใช้การแพร่ย้อนกลับ แล้วจำแนกด้วย XGBoost ได้ค่า AUC ระดับวิดีโอร้อยละ 90.56 บน Celeb-DF v2
+ด้วยพารามิเตอร์ 42,845 ตัว แต่ฝึกและทดสอบภายในชุดข้อมูลเดียวกัน (ตารางที่ 2 และ 4)
+
+\item[B3] Chen และคณะ~\cite{chen2022defakehoppp} ขยาย DefakeHop โดยเพิ่มบล็อกรอบจุดสำคัญ 8 จุด
+คัดเลือกฟีเจอร์ด้วย Discriminant Feature Test และใช้ LightGBM เป็นตัวจำแนก
+เมื่อฝึกด้วย FaceForensics++ และทดสอบด้วย Celeb-DF v2 ได้ค่า AUC ร้อยละ 60.5 ระดับเฟรมและ 62.4 ระดับวิดีโอ (ตารางที่ 2)
+และเปรียบเทียบกับ MobileNet v3 ภายในชุดข้อมูล DFDC (รูปที่ 7) แต่ไม่ได้วัดเวลาการทำนายบน CPU
+
+\end{enumerate}
+
+\subsubsection*{กลุ่มงานวิจัยที่ใช้เป็นฐานของโครงงาน}
+
+โครงงานนี้ใช้งานวิจัยกลุ่ม A เป็นฐานของวิธีการ และใช้งานของ Perelli และคณะ~\cite{perelli2026robust} ในกลุ่ม C เป็นฐานของโปรโตคอลการประเมิน
+เหตุผลในการเลือกกลุ่ม A คือ งานในกลุ่มนี้ใช้ฟีเจอร์ที่คำนวณได้โดยไม่ต้องใช้โครงข่ายเชิงลึก
+ร่วมกับตัวจำแนกแบบตื้นซึ่งทำนายบน CPU ได้ด้วยต้นทุนต่ำ~\cite{yasir2025lightweight,dutta2025wavedif}
+และงานพื้นฐาน~\cite{wang2022ffrfd,chen2022defakehoppp} แสดงว่าแนวทางนี้ทดสอบข้ามชุดข้อมูลได้
+เหตุผลในการเลือกงานของ Perelli และคณะเป็นฐานของการประเมินคือ งานดังกล่าวใช้โปรโตคอล
+ฝึกด้วย FaceForensics++ และทดสอบด้วย Celeb-DF v2 ทดลองซ้ำ 5 ครั้ง และทดสอบนัยสำคัญทางสถิติ
+รวมถึงรายงานผลของ MobileNetV3Small ซึ่งใช้ประกอบการเลือกตัวเปรียบเทียบของโครงงานนี้ โดยโครงงานจะฝึกและวัดผลตัวเปรียบเทียบใหม่ภายใต้โปรโตคอลเดียวกัน
+
+%-----------------------------------------------%
+% 4. Research Gap and Questions
+%-----------------------------------------------%
+
+\section{ช่องว่างและคำถามวิจัย (Research Gap and Research Questions)}
+
+\subsection{ช่องว่างของงานวิจัย (Research Gap)}
+\label{sec:gap}
+
+ตารางที่~\ref{tab:gap_evidence} สรุปหลักฐานจากงานวิจัยหลักในสองประเด็นที่ใช้ระบุช่องว่างของงานวิจัย
+
+\begin{table}[H]
+\centering
+\caption{หลักฐานด้านการทดสอบข้ามชุดข้อมูลและการวัดต้นทุนการคำนวณ}
+\label{tab:gap_evidence}
+\begin{adjustbox}{width=\textwidth}
+\footnotesize
+\begin{tabular}{|>{\centering\arraybackslash}p{0.8cm}|p{6.6cm}|p{6.6cm}|}
+\hline
+\textbf{รหัส} & \textbf{การทดสอบข้ามชุดข้อมูล} & \textbf{การวัดต้นทุนการคำนวณ} \\
+\hline
+P1 & ไม่ทดสอบ (หัวข้อที่ 4.1, 4.3) & เวลาบน CPU ของตัวจำแนก 56--67 ms (ตารางที่ 4) \\
+\hline
+P2 & รายงานผล แต่ไม่ระบุทิศทางการทดสอบ (ตารางที่ 1--2) & ความซับซ้อน Big-O \\
+\hline
+P3 & ไม่ทดสอบ & เวลาบน Tegra K1 จากการประมาณ ไม่ได้วัดจริง \\
+\hline
+P4 & ไม่ทดสอบ (หัวข้อที่ 3.2) & เวลาบน GPU A100: 0.8--7 s ต่อเฟรม (ตารางที่ 1) \\
+\hline
+P5 & FF++ $\rightarrow$ Celeb-DF v2: AUC ระดับเฟรม 57.78--61.52\% (รุ่น MH, ตารางที่ 10) & จำนวนพารามิเตอร์และ MFLOPs (ตารางที่ 7) \\
+\hline
+P6 & DFDC กับ Celeb-DF (ตารางที่ 5) & จำนวนพารามิเตอร์ (ตารางที่ 4) \\
+\hline
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+จากการวิเคราะห์งานวิจัยที่ทบทวน พบข้อจำกัดร่วมสองประการ ประการแรก หลักฐานด้านการตรวจจับข้ามชุดข้อมูลยังเทียบเคียงกันไม่ได้
+งานวิจัยครึ่งหนึ่งไม่ได้ทดสอบข้ามชุดข้อมูล~\cite{yasir2025lightweight,jabbar2025kan,almuhaideb2025lightfakedetect}
+ขณะที่งานที่ทดสอบใช้ชุดข้อมูล หน่วยตัวอย่าง และตัววัดต่างกัน~\cite{dutta2025wavedif,perelli2026robust,balafrej2024enhancing}
+ประการที่สอง ในหลักฐานที่ตรวจจากงานหลัก ไม่พบการรายงานเวลาการทำนายบน CPU ที่ครอบคลุมตั้งแต่การตรวจหาใบหน้าจนถึงการทำนาย
+ต้นทุนถูกรายงานด้วยความซับซ้อน Big-O, FLOPs, จำนวนพารามิเตอร์, เวลาจากการประมาณ, เวลาบน GPU หรือเวลาเฉพาะขั้นจำแนก
+
+ทั้งนี้ มีการประเมินทั้งตัวตรวจจับที่ใช้ฟีเจอร์~\cite{wang2022ffrfd,chen2022defakehoppp} และ CNN ขนาดเล็ก~\cite{perelli2026robust}
+ข้ามชุดข้อมูลแล้ว และ DefakeHop++ ได้เปรียบเทียบกับ MobileNet v3 ภายในชุดข้อมูล DFDC (รูปที่ 7 ใน~\cite{chen2022defakehoppp})
+แต่ผลจากแต่ละงานใช้ข้อมูล หน่วยตัวอย่าง ตัววัด และขอบเขตการรายงานต้นทุนต่างกัน
+จึงยังไม่สามารถนำตัวเลขมาอธิบายความคุ้มค่าระหว่างแนวทางที่โครงงานนี้เลือกได้โดยตรง
+โครงงานนี้จึงมุ่งประเมินฟีเจอร์ LBP, DCT และการรวมฟีเจอร์จากบริเวณใบหน้า เทียบกับการใช้ทั้งใบหน้าและ MobileNetV3Small
+ที่ฝึกและวัดใหม่ภายใต้โปรโตคอลเดียวกัน โดยแยกชุดตรวจสอบของชุดข้อมูลต้นทางออกจากชุดทดสอบภายนอก
+และรายงานค่า AUC ระดับวิดีโอคู่กับเวลาแฝงและหน่วยความจำบน CPU ที่กำหนดขอบเขตชัดเจน
+ช่องว่างนี้จัดเป็นช่องว่างด้านการประเมินผล (Evaluation Gap) ภายในขอบเขตของงานที่ทบทวน
+มิใช่ข้ออ้างว่ายังไม่มีผู้ใดเคยประเมินประเด็นเหล่านี้
+
+\subsection{คำถามวิจัย (Research Questions)}
+\label{sec:rq}
+
+\begin{description}
+\item[\textbf{RQ1}:] การใช้บริเวณใบหน้า (ตา จมูก และปาก) แทนการใช้ทั้งใบหน้า ส่งผลต่อค่า AUC ระดับวิดีโอ
+เมื่อฝึกด้วย FaceForensics++ และทดสอบด้วย Celeb-DF v2 อย่างไร
+\item[\textbf{RQ2}:] การรวมฟีเจอร์ LBP กับ DCT ส่งผลต่อค่า AUC ข้ามชุดข้อมูลแตกต่างจากการใช้ฟีเจอร์ชนิดเดียวอย่างไร
+\item[\textbf{RQ3}:] เมื่อเทียบกับ MobileNetV3Small ภายใต้ข้อมูลและโปรโตคอลเดียวกัน แนวทางที่ใช้ฟีเจอร์ LBP--DCT จากบริเวณใบหน้า
+มีความคุ้มค่าระหว่างค่า AUC ข้ามชุดข้อมูล กับเวลาและหน่วยความจำในการทำนายบน CPU อย่างไร
+\end{description}
+
+%-----------------------------------------------%
+% 5. Research Objectives
+%-----------------------------------------------%
+
+\section{วัตถุประสงค์ของโครงงาน (Research Objectives)}
+
+\begin{enumerate}
+    \item เพื่อพัฒนาตัวตรวจจับดีปเฟกที่ใช้ฟีเจอร์ LBP และ DCT จากบริเวณใบหน้าร่วมกับตัวจำแนกแบบต้นไม้
+    และตัวตรวจจับ MobileNetV3Small เพื่อใช้เปรียบเทียบ โดยทั้งสองแนวทางใช้ข้อมูลและการเตรียมข้อมูลชุดเดียวกัน
+
+    \item เพื่อประเมินความสามารถในการตรวจจับข้ามชุดข้อมูล โดยฝึกด้วย FaceForensics++~\cite{rossler2019faceforensics}
+    และทดสอบด้วย Celeb-DF v2~\cite{li2020celebdf} ด้วยค่า AUC ระดับวิดีโอเป็นตัววัดหลัก
+    และแบ่งข้อมูลตามวิดีโอเพื่อป้องกันการรั่วไหลของข้อมูล
+
+    \item เพื่อวัดต้นทุนการทำนายบน CPU ของกระบวนการทั้งหมด ตั้งแต่การตรวจหาใบหน้าจนถึงการทำนาย
+    ด้วยค่ามัธยฐานและเปอร์เซ็นไทล์ที่ 95 ของเวลาแฝง และหน่วยความจำสูงสุด ภายใต้ฮาร์ดแวร์และการตั้งค่าเดียวกัน
+
+    \item เพื่อวิเคราะห์ผลของแต่ละองค์ประกอบผ่านการทดลองแบบ Ablation ได้แก่ บริเวณใบหน้าเทียบกับทั้งใบหน้า
+    และ LBP, DCT และ LBP+DCT รวมถึงวิเคราะห์ความคุ้มค่าระหว่างความแม่นยำข้ามชุดข้อมูลกับต้นทุนบน CPU
+\end{enumerate}
+
+
+%-----------------------------------------------%
+% 6. Methodology
+%-----------------------------------------------%
+
+\section{วิธีการดำเนินงานวิจัย (Methodology)}
+
+\subsection{ภาพรวมวิธีการที่เสนอ
+(Proposed Method Overview)}
+
+แสดงภาพรวมของวิธีการที่เสนอในรูปแบบ Flow Diagram หรือ
+End-to-End Pipeline ตั้งแต่การนำข้อมูลเข้า (Input)
+การประมวลผลในแต่ละขั้นตอน ไปจนถึงผลลัพธ์หรือการทำนาย (Output)
+
+\noindent\dotfill
+
+\subsection{รายละเอียดวิธีการที่เสนอ
+(Proposed Method)}
+
+อธิบายแนวคิด หลักการทำงาน และองค์ประกอบของวิธีการที่เสนอ
+รวมถึง Proposed Architecture ขั้นตอนการทำงาน และสมการ
+ที่เกี่ยวข้อง พร้อมอธิบายเหตุผลของการออกแบบแต่ละองค์ประกอบ
+
+\noindent\dotfill
+
+\subsection{ข้อมูลและการเตรียมข้อมูล
+(Datasets and Data Preparation)}
+
+ระบุแหล่งที่มา ขนาด และสัดส่วนของข้อมูล รวมถึงขั้นตอน
+Preprocessing, Data Splitting Strategy และ Data Augmentation
+พร้อมวิธีป้องกัน Data Leakage
+
+\noindent\dotfill
+
+\subsection{โมเดลเปรียบเทียบ
+(Baselines)}
+
+ระบุ Baselines ที่เกี่ยวข้อง รวมถึงวิธีการที่เป็น
+State-of-the-Art (SOTA) สำหรับใช้เปรียบเทียบกับวิธีการที่เสนอ
+
+\noindent\dotfill
+
+\subsection{สภาพแวดล้อมและการประเมินผล
+(Experimental Settings and Evaluation)}
+
+กำหนดสภาพแวดล้อมด้าน Hardware และ Software
+รวมถึง Hyperparameters และ Random Seed ที่ใช้ในการทดลอง
+พร้อมระบุ Metrics และวิธีการทางสถิติที่ใช้ในการประเมินผล
+
+\noindent\dotfill
+
+%-----------------------------------------------%
+% 7. Scope and Limitations
+%-----------------------------------------------%
+
+\section{ขอบเขตและข้อจำกัดของการวิจัย
+(Scope and Limitations)}
+
+ระบุขอบเขตของโครงงาน เช่น ชุดข้อมูล โมเดล ระบบที่พัฒนา
+และเงื่อนไขการทดลอง รวมถึงข้อจำกัดด้านทรัพยากร เวลา
+และความสามารถของระบบ
+
+\begin{enumerate}
+    \item \textbf{ขอบเขต:} \dotfill
+    \item \textbf{ข้อจำกัด:} \dotfill
+\end{enumerate}
+
+%-----------------------------------------------%
+% 8. Expected Results
+%-----------------------------------------------%
+
+\section{ผลลัพธ์ที่คาดว่าจะได้รับ (Expected Results)}
+
+คาดว่าจะได้รับผลลัพธ์จากการดำเนินโครงงาน ดังนี้
+
+\begin{itemize}
+
+    \item \textbf{โมเดลหรือวิธีการที่พัฒนา:}
+    ได้โมเดลหรืออัลกอริทึมที่สามารถนำมาใช้แก้ไขปัญหาที่กำหนด
+    และสามารถนำไปทดลองและประเมินผลได้
+
+    \item \textbf{ผลการประเมินประสิทธิภาพ:}
+    ได้ผลการทดลองที่สามารถใช้เปรียบเทียบประสิทธิภาพของโมเดล
+    ที่เสนอกับ Baselines และ State-of-the-Art (SOTA)
+    โดยใช้ชุดข้อมูลและ Metrics ที่เหมาะสม
+
+    \item \textbf{ผลการวิเคราะห์โมเดล:}
+    ได้ผลการวิเคราะห์การทำงานของแต่ละองค์ประกอบของโมเดล
+    ผ่านการทดลอง เช่น Ablation Study เพื่อศึกษาความสำคัญ
+    ของแต่ละองค์ประกอบ
+
+    \item \textbf{องค์ความรู้และข้อค้นพบ:}
+    ได้ข้อค้นพบเกี่ยวกับปัจจัยที่ส่งผลต่อประสิทธิภาพของโมเดล
+    รวมถึงข้อจำกัดและเงื่อนไขที่เหมาะสมต่อการใช้งาน
+
+    \item \textbf{ซอฟต์แวร์และเอกสารประกอบ:}
+    ได้ Source Code และเอกสารที่จำเป็นต่อการทดลอง
+    เพื่อสนับสนุนการทำซ้ำผลการทดลอง (Reproducibility)
+
+    \item \textbf{ผลงานทางวิชาการ:}
+    ได้รายงานผลการวิจัยและผลงานที่สามารถนำไปเผยแพร่
+    ในงานประชุมวิชาการหรือช่องทางทางวิชาการที่เหมาะสม
+
+\end{itemize}
+
+%-----------------------------------------------%
+% 9. Research Location
+%-----------------------------------------------%
+
+\section{สถานที่ทำวิจัย (Research Location)}
+
+วิทยาลัยการคอมพิวเตอร์ มหาวิทยาลัยขอนแก่น
+
+%-----------------------------------------------%
+% 10. Timeline
+%-----------------------------------------------%
+
+\section{แผนและระยะเวลาดำเนินการ
+(Timeline / Gantt Chart)}
+
+แสดงแผนการดำเนินงานและระยะเวลาของแต่ละกิจกรรม
+ตลอดระยะเวลาของโครงงาน
+
+\textbf{แผนการดำเนินงานวิจัย}
+แผนการดำเนินงานประกอบด้วยขั้นตอนและระยะเวลา
+ดังแสดงในตารางที่ \ref{tab:timeline}
+
+\begin{table}[H]
+\centering
+\caption{แผนการดำเนินงานวิจัย}
+\label{tab:timeline}
+
+\begin{adjustbox}{width=\textwidth}
+\begin{tabular}{|p{0.4\textwidth}*{12}{|>{\centering\arraybackslash}p{0.03\textwidth}}|}
+\hline
+
+\multirow{2}{*}{
+\begin{minipage}[b]{0.38\textwidth}
+\centering
+\textbf{การดำเนินงาน}
+\end{minipage}
+}
+&
+\multicolumn{6}{c|}{ปีการศึกษา 2569}
+&
+\multicolumn{6}{c|}{ปีการศึกษา 2570}
+\\
+\cline{2-13}
+
+& มิ.ย. & ก.ค. & ส.ค. & ก.ย. & ต.ค. & พ.ย.
+& ธ.ค. & ม.ค. & ก.พ. & มี.ค. & เม.ย. & พ.ค.
+\\
+\hline
+
+1. กำหนดหัวข้อวิจัย
+\on[1] \off[11]
+\\ \hline
+
+2. ทบทวนวรรณกรรมที่เกี่ยวข้อง
+\on[2] \off[10]
+\\ \hline
+
+3. กำหนดคำถามวิจัยและวัตถุประสงค์
+\off[1] \on[1] \off[10]
+\\ \hline
+
+4. ออกแบบวิธีการทดลอง
+\off[2] \on[1] \off[9]
+\\ \hline
+
+5. รวบรวมและเตรียมข้อมูล
+\off[2] \on[2] \off[8]
+\\ \hline
+
+6. พัฒนาและฝึกโมเดล
+\off[4] \on[5] \off[3]
+\\ \hline
+
+7. ทดสอบโมเดลและประเมินผล
+\off[8] \on[2] \off[2]
+\\ \hline
+
+8. เปรียบเทียบประสิทธิภาพ
+\off[9] \on[2] \off[1]
+\\ \hline
+
+9. วิเคราะห์และสรุปผลการทดลอง
+\off[10] \on[1] \off[1]
+\\ \hline
+
+10. นำเสนอโครงงาน
+\off[11] \on[1]
+\\ \hline
+
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+
+%-----------------------------------------------%
+% 11. Resources and Budget
+%-----------------------------------------------%
+
+\section{ทรัพยากรและงบประมาณ
+(Resources and Budget)}
+
+ระบุทรัพยากรที่จำเป็น เช่น Hardware, Software, API
+และค่าใช้จ่ายอื่น ๆ ที่เกี่ยวข้องกับการดำเนินโครงงาน
+
+\subsection{ทรัพยากรโครงงาน (Project Resources)}
+
+\begin{itemize}
+
+    \item คอมพิวเตอร์หรือโน้ตบุ๊กสำหรับพัฒนาและทดสอบระบบ
+
+    \item อุปกรณ์หรือ Hardware ที่เกี่ยวข้องกับโครงงาน (ถ้ามี)
+
+    \item ภาษา Python และเครื่องมือสำหรับการพัฒนา
+    เช่น Visual Studio Code หรือ Jupyter Notebook
+
+    \item Library และ Framework ที่เกี่ยวข้อง
+    เช่น NumPy, Pandas, Scikit-learn, TensorFlow หรือ PyTorch
+
+    \item ชุดข้อมูลที่ใช้ในการศึกษาและการทดลอง
+
+    \item บริการ Cloud หรือหน่วยประมวลผลกราฟิก (GPU) (ถ้ามี)
+
+\end{itemize}
+
+\subsection{ค่าใช้จ่ายที่จำเป็น (Budget) (ถ้ามี)}
+
+หากมีค่าใช้จ่ายเพิ่มเติม ให้ระบุรายละเอียดและประมาณการ
+ค่าใช้จ่ายที่เกี่ยวข้อง เช่น
+
+\begin{itemize}
+
+    \item ค่าอุปกรณ์หรือ Hardware เพิ่มเติม
+
+    \item ค่าใช้บริการ Cloud Services
+
+    \item ค่าบริการ API หรือ Software
+
+    \item ค่าเดินทางหรือค่าใช้จ่ายในการเก็บรวบรวมข้อมูล
+
+    \item ค่าวัสดุหรืออุปกรณ์ที่ใช้ในการทดลอง
+
+    \item ค่าใช้จ่ายอื่น ๆ ที่เกี่ยวข้องกับโครงงาน
+
+\end{itemize}
+
+%-----------------------------------------------%
+% 12. References
+%-----------------------------------------------%
+
+\input{latex_tutorial}
+
+\renewcommand{\refname}{บรรณานุกรม (References)}
+\bibliographystyle{unsrt}
+\bibliography{reference}
+
+%-----------------------------------------------%
+% ลายเซ็น
+%-----------------------------------------------%
+
+\begin{flushright}
+
+\begin{tabular}{>{\centering\arraybackslash}p{0.4\textwidth}}
+
+\vspace{0.5em}
+
+ลงชื่อผู้ทำโครงงาน \dotfill
+\\
+(\firstStudentPrefixTH\ \firstStudentNameTH)
+\\
+วันที่ \dotfill/\dotfill/\dotfill
+\\[1em]
+
+ลงชื่อผู้ทำโครงงาน \dotfill
+\\
+(\secondStudentPrefixTH\ \secondStudentNameTH)
+\\
+วันที่ \dotfill/\dotfill/\dotfill
+
+\end{tabular}
+
+\end{flushright}
+
+
+
+\end{document}

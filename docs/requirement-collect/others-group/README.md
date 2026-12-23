@@ -11,6 +11,7 @@
 | `Drone-Low-Light-Detection/` | **Low-light small object detection for drone** (การตรวจจับวัตถุขนาดเล็กในที่แสงน้อยสำหรับโดรน) | นายนิธิวัฒน์ บ่อคุ้ม<br>นายสิทธินนท์ ผายพันธ์ | Research-based | `แบบฟอร์มเสนอหัวข้อโครงงาน - AI.pdf` |
 | `Open-Set-Active-Learning/` | **Aggregating Unknown-Class Evidence and Its Effect on Query Selection in Open-Set Active Learning** | นายณภัทร โสดาดง<br>นายจักรภัทร เอี่ยมเสริม | Application-based *(ตามฟอร์ม)* | `แบบฟอร์มเสนอหัวข้อโครงงาน - AI.docx` |
 | `Road-Damage-Detection/` | **Distance-Aware Road Damage Detection from Dashcam Images** | นายกรวิชญ์ กู่ชัยภูมิ<br>นายชุณหกาญจน์ วิไลสอน | Application-based *(ตามฟอร์ม)* | `แบบฟอร์มเสนอหัวข้อโครงงาน - AI.docx` |
+| `RM/` | คลังงานเก่าจากวิชา Research Methodology (`classmates/` + `our-group/`) | เพื่อนร่วมรุ่น + กลุ่มเรา | — | ดูรายละเอียดใน [RM/README.md](RM/README.md) |
 | `_archive/` | ไฟล์ zip ต้นฉบับจาก Google Drive | — | — | `drive-download-20261222T162214Z-1-001.zip` |
 
 > **หมายเหตุ:** ไฟล์ `สำเนาของ แบบฟอร์มเสนอหัวข้อโครงงาน - AI.docx` ในไฟล์ `.zip` มีเนื้อหาภายในตรงกับไฟล์นอก `.zip` ทุกไบต์ จึงคัดแยกเฉพาะไฟล์ไม่ซ้ำ (`Road-Damage-Detection`) ออกมา และเก็บ `.zip` ต้นฉบับไว้ใน `_archive/` ครับ

@@ -3,7 +3,7 @@
 venv/
 
 # Local folders
-docs/requirement-collect
+# docs/requirement-collect
 
 # FAISS index files
 *.faiss

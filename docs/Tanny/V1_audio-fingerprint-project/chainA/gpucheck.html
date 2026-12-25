@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>gpu check</title>
+<pre id="o">checking...</pre>
+<script>
+(async () => {
+  const o = document.getElementById('o');
+  if (!navigator.gpu) { o.textContent = 'no WebGPU'; return; }
+  const a = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+  if (!a) { o.textContent = 'no adapter'; return; }
+  const i = a.info || {};
+  o.textContent = JSON.stringify({ vendor: i.vendor, arch: i.architecture, desc: i.description, maxBuf: a.limits.maxStorageBufferBindingSize, f16: a.features.has('shader-f16') });
+})();
+</script>

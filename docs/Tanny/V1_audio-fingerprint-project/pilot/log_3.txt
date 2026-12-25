@@ -1,0 +1,20 @@
+seed 3 [55s] training audio ready
+seed 3 verifier 1200/6000 loss 0.355
+seed 3 verifier 2400/6000 loss 0.203
+seed 3 verifier 3600/6000 loss 0.168
+seed 3 verifier 4800/6000 loss 0.145
+seed 3 verifier 6000/6000 loss 0.123
+seed 3 [209s] verifier trained
+seed 3 embedder 1200/6000 loss 2.323
+seed 3 embedder 2400/6000 loss 1.960
+seed 3 embedder 3600/6000 loss 1.781
+seed 3 embedder 4800/6000 loss 1.671
+seed 3 embedder 6000/6000 loss 1.577
+seed 3 [342s] embedder trained
+seed 3 [392s] validation done
+seed 3 [527s] test done
+seed 3 [527s] embed meanF1=0.359
+seed 3 [527s] peak meanF1=0.511
+seed 3 [527s] corr meanF1=0.424
+seed 3 [527s] hybrid meanF1=0.693
+seed 3 [527s] stageA recall=0.785
